@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack — Parent Engagement Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1f2937;
+            --secondary: #111827;
+            --accent: #ff6b6b;
+            --bg: #f5f6fa;
+            --card-bg: #fff;
+            --radius: 16px;
+            --primary-color: #4a6bdf;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --primary-hover: #007acc;
+            --nav-text-color: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --card-w: 320px;
+            --card-h: 420px;
+            --gap-mult: 0.7;
+            /* Login page variables */
+            --login-primary: #1114cf;
+            --login-primary-dark: #1114cf;
+            --login-light-text: #f3f4f6;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        body.dark-mode {
+            --primary: #1a202c;
+            --secondary: #2d3748;
+            --bg: #1a202c;
+            --card-bg: #2d3748;
+            color: #e2e8f0;
+        }
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            transition: var(--transition);
+        }
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            height: 70px;
+            padding: 15px 30px;
+            box-sizing: border-box;
+            background: transparent !important;
+            box-shadow: none;
+            transition: background 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            user-select: none;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            color: var(--nav-text-color);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        .nav-links li a {
+            color: var(--nav-text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background-color: var(--primary-hover);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: var(--nav-text-color);
+            cursor: pointer;
+        }
+        @media screen and (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                width: 100%;
+                flex-direction: column;
+                display: none;
+                background: rgba(0, 0, 0, 0.6);
+                padding-top: 10px;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links li {
+                text-align: center;
+                padding: 10px 0;
+            }
+        }
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffcc00, #ff0080, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300%;
+            animation: textGradient 6s infinite linear;
+        }
+        @keyframes textGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards 1s;
+            color: white;
+        }
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        /* SECTIONS */
+        section {
+            min-height: 100vh;
+            padding: 100px 20px 60px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+            position: relative;
+        }
+        section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #services {
+            background: linear-gradient(135deg, #1a73e8, #0d3c8a);
+            position: relative;
+            overflow: hidden;
+        }
+        #services::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            z-index: 0;
+        }
+        #about {
+            background: linear-gradient(135deg, #34a853, #0b5d2e);
+            position: relative;
+            overflow: hidden;
+        }
+        #about::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        #contact {
+            background: linear-gradient(135deg, #ff9800, #b34700);
+            position: relative;
+            overflow: hidden;
+        }
+        #contact::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        /* 3D CAROUSEL */
+        .wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        .carousel-viewport {
+            width: 100%;
+            max-width: 1180px;
+            height: var(--card-h);
+            perspective: 1200px;
+            position: relative;
+            overflow: visible;
+        }
+        .carousel {
+            position: relative;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+        .carousel .card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: var(--card-w);
+            height: var(--card-h);
+            transform: translate(-50%, -50%);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 18px 40px rgba(10, 10, 20, 0.12);
+            transition: transform 600ms cubic-bezier(.2, .9, .3, 1), opacity 420ms ease;
+            padding: 24px;
+            background-size: cover;
+            background-position: center;
+            backdrop-filter: blur(2px);
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .carousel .card--center {
+            box-shadow: 0 28px 70px rgba(10, 10, 30, 0.25);
+        }
+        .carousel .card h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+        .carousel .card p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        .cta {
+            margin-top: 12px;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .cta:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            box-shadow: 0 6px 18px rgba(20, 20, 40, 0.1);
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition);
+            z-index: 10;
+        }
+        .nav:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav.left {
+            left: 12px;
+        }
+        .nav.right {
+            right: 12px;
+        }
+        .nav svg {
+            width: 22px;
+            height: 22px;
+            color: #1a73e8;
+        }
+        .dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: .3s;
+        }
+        .dot.active {
+            background: #1a73e8;
+            width: 22px;
+            border-radius: 12px;
+        }
+        @media (max-width:900px) {
+            :root {
+                --card-w: 260px;
+                --card-h: 360px;
+            }
+        }
+        @media (max-width:520px) {
+            :root {
+                --card-w: 220px;
+                --card-h: 300px;
+            }
+            .nav {
+                display: none;
+            }
+        }
+        /* INFO CARDS */
+        .info-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .info-card h2 {
+            color: white;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .info-card p {
+            color: #fffcfc;
+            margin-bottom: 15px;
+        }
+        /* Explore Now Button */
+        .explore-now-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .explore-now-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+            background: linear-gradient(135deg, #0d47a1, #1a73e8);
+        }
+        /* MODERN ABOUT SECTION */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .about-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 2px;
+        }
+        .about-header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .about-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .about-card:hover::before {
+            opacity: 1;
+        }
+        .about-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+        .about-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+            position: relative;
+            z-index: 1;
+        }
+        .about-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .about-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        /* ADVANCED CONTACT SECTION */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .contact-header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .contact-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 2px;
+        }
+        .contact-header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-form-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+        }
+        .contact-form-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #333;
+            position: relative;
+        }
+        .contact-form-container p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .contact-form {
+            display: grid;
+            gap: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff9800;
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+            background: white;
+        }
+        .form-group label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1rem;
+            color: #666;
+            pointer-events: none;
+            transition: var(--transition);
+            background: transparent;
+            padding: 0 5px;
+        }
+        .form-group input:focus+label,
+        .form-group input:not(:placeholder-shown)+label,
+        .form-group textarea:focus+label,
+        .form-group textarea:not(:placeholder-shown)+label,
+        .form-group select:focus+label,
+        .form-group select:not([value=""])+label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: #ff9800;
+            background: white;
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-error {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-5px);
+            }
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(5px);
+            }
+        }
+        .form-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .char-count {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+        .btn:hover:before {
+            left: 100%;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+        }
+        .info-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .info-card:hover::after {
+            opacity: 1;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .info-card h3 i {
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+        .info-item i {
+            font-size: 1.2rem;
+            width: 30px;
+            text-align: center;
+            color: #ffcc00;
+        }
+        .info-item p {
+            margin: 0;
+            font-size: 1rem;
+        }
+        .business-hours {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .business-hours h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .business-hours h4 i {
+            color: #ffcc00;
+        }
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        .map-container {
+            margin-top: 30px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            height: 250px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .map-container:hover .map-overlay {
+            opacity: 1;
+        }
+        .map-overlay button {
+            background: white;
+            color: #ff9800;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .map-overlay button:hover {
+            transform: scale(1.05);
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            background: #ff9800;
+            transform: translateY(-3px);
+        }
+        @media (max-width: 992px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* EXPLORE PAGE STYLES */
+        .explore-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 80px 20px 40px;
+        }
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        /* Background floating circles */
+        .circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+        .circles li:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+        }
+        .circles li:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+        .circles li:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+        .circles li:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+        .circles li:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+        .circles li:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+        }
+        .circles li:nth-child(7) {
+            left: 35%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 7s;
+        }
+        .circles li:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+        .circles li:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+        .circles li:nth-child(10) {
+            left: 85%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        .explore-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: fadeInUp 0.8s ease;
+            z-index: 1;
+        }
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .explore-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .explore-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #1a73e8, #34a853);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200%;
+            animation: textGradient 4s ease infinite;
+        }
+        .explore-header p {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(26, 115, 232, 0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            z-index: 2;
+        }
+        .back-btn:hover {
+            background: rgba(13, 71, 161, 0.9);
+            transform: translateY(-3px);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid transparent;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.05), rgba(52, 168, 83, 0.05));
+            z-index: -1;
+            transition: var(--transition);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        .feature-card:hover::before {
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.1), rgba(52, 168, 83, 0.1));
+        }
+        .feature-card:nth-child(1) {
+            border-top-color: #1a73e8;
+        }
+        .feature-card:nth-child(2) {
+            border-top-color: #34a853;
+        }
+        .feature-card:nth-child(3) {
+            border-top-color: #fbbc05;
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1a73e8, #34a853);
+            color: white;
+        }
+        .feature-card:nth-child(1) .feature-icon {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        }
+        .feature-card:nth-child(2) .feature-icon {
+            background: linear-gradient(135deg, #34a853, #0b5d2e);
+        }
+        .feature-card:nth-child(3) .feature-icon {
+            background: linear-gradient(135deg, #fbbc05, #e37400);
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+        .feature-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #34a853;
+        }
+        .benefits-section {
+            margin-top: 60px;
+            background: rgba(26, 115, 232, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        .benefits-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #1a73e8;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(26, 115, 232, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a73e8;
+            flex-shrink: 0;
+        }
+        .benefit-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .benefit-text p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .cta-section {
+            margin-top: 50px;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.1), rgba(52, 168, 83, 0.1));
+            border-radius: 16px;
+        }
+        .cta-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .cta-section p {
+            color: #666;
+            margin-bottom: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .cta-button {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, #1a73e8, #34a853);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+        }
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.4);
+        }
+        .cta-secondary {
+            background: white;
+            color: #1a73e8;
+            border: 2px solid #1a73e8;
+        }
+        .cta-secondary:hover {
+            background: #1a73e8;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .explore-container {
+                padding: 30px 20px;
+            }
+            .explore-header h1 {
+                font-size: 2.2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        /* CHATBOT */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            max-width: 90%;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn .3s ease;
+            z-index: 1000;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .chatbot-header {
+            background: #1a73e8;
+            color: #fff;
+            padding: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .chatbot-messages {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        .chatbot-messages .msg {
+            margin: 6px 0;
+            padding: 10px;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+        .msg.user {
+            background: #1a73e8;
+            color: #fff;
+            margin-left: auto;
+        }
+        .msg.bot {
+            background: #f1f1f1;
+            color: #000;
+            margin-right: auto;
+        }
+        .chatbot-input {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+        .chatbot-input input {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            outline: none;
+        }
+        .chatbot-input button {
+            background: #1a73e8;
+            border: none;
+            color: #fff;
+            padding: 0 16px;
+            cursor: pointer;
+        }
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #1a73e8;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            z-index: 999;
+        }
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #0f172a;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: none;
+            z-index: 1002;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        /* Success Animation */
+        .success-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1003;
+        }
+        .success-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: successPop 0.5s ease;
+        }
+        @keyframes successPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .success-content i {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 20px;
+            animation: successCheck 0.5s ease;
+        }
+        @keyframes successCheck {
+            0% {
+                transform: scale(0) rotate(-45deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(0deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        .success-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .success-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .success-content button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="logo">EduTrack</div>
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+            <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            <li><a href="LoginPage.html" class="nav-link">Login</a></li>
+        </ul>
+    </header>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <video src="video.mp4" muted loop autoplay playsinline preload="metadata"></video>
+        <div>
+            <h1>Welcome to EduTrack</h1>
+            <p>Smart learning starts here 🚀</p>
+        </div>
+    </section>
+    <!-- SERVICES SECTION WITH 3D CARDS -->
+    <section id="services">
+        <!-- Background image with animation -->
+        <div class="bg-overlay"></div>
+        <div class="wrap">
+            <h1 style="color:white; margin-bottom:30px;">Parents Involvement in Students Success</h1>
+            <div class="carousel-viewport" id="viewport">
+                <div class="carousel" id="carousel">
+                    <article class="card" data-index="0"
+                        style="background-image:linear-gradient(180deg, rgba(26,115,232,0.7), rgba(18,50,100,0.6)), url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c');">
+                        <div>
+                            <h2>Parents Involvement</h2>
+                            <p>Limited parent engagement affects student motivation and progress.</p>
+                            <a href="#" class="cta explore-btn" data-feature="0">Explore</a>
+                        </div>
+                    </article>
+                    <article class="card" data-index="1"
+                        style="background-image:linear-gradient(180deg, rgba(34,197,94,0.7), rgba(10,80,40,0.6)), url('https://images.unsplash.com/photo-1588072432836-e10032774350');">
+                        <div>
+                            <h2>Real-time Updates</h2>
+                            <p>Parents often lack real-time updates on student performance.</p>
+                            <a href="#" class="cta explore-btn" data-feature="1">Explore</a>
+                        </div>
+                    </article>
+                    <article class="card" data-index="2"
+                        style="background-image:linear-gradient(180deg, rgba(255,149,0,0.7), rgba(140,60,20,0.6)), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df');">
+                        <div>
+                            <h2>Two-way Communication</h2>
+                            <p>A platform for two-way communication between parents, students, and teachers.</p>
+                            <a href="#" class="cta explore-btn" data-feature="2">Explore</a>
+                        </div>
+                    </article>
+                    <article class="card" data-index="3"
+                        style="background-image:linear-gradient(180deg, rgba(156,85,255,0.7), rgba(40,10,70,0.6)), url('https://images.unsplash.com/photo-1521791055366-0d553872125f');">
+                        <div>
+                            <h2>Track Progress</h2>
+                            <p>Helps parents track progress and support their children better.</p>
+                            <a href="#" class="cta explore-btn" data-feature="3">Explore</a>
+                        </div>
+                    </article>
+                    <article class="card" data-index="4"
+                        style="background-image:linear-gradient(180deg, rgba(239,68,68,0.7), rgba(120,20,20,0.6)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8vUTDVrwG8LybPCnLrhvKJ9Q0S3uLyl293A&s');">
+                        <div>
+                            <h2>Personalized Learning</h2>
+                            <p>Customized learning paths based on individual student needs and progress.</p>
+                            <a href="#" class="cta explore-btn" data-feature="4">Explore</a>
+                        </div>
+                    </article>
+                </div>
+                <button class="nav left" id="prevBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="nav right" id="nextBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
+                </button>
+            </div>
+            <div class="dots" id="dots"></div>
+        </div>
+        <!-- INFO CARDS -->
+        <div class="info-section">
+            <div class="info-card">
+                <h2>For Parents</h2>
+                <p>We provide clear communication, updates about student progress, and resources to guide your child's
+                    learning journey.</p>
+                <a href="LoginPage.html" class="explore-now-btn">Explore Now</a>
+            </div>
+            <div class="info-card">
+                <h2>For Students</h2>
+                <p>We encourage curiosity, creativity, and confidence. Need help or guidance? We are here for you.</p>
+                <a href="LoginPage.html" class="explore-now-btn">Explore Now</a>
+            </div>
+            <div class="info-card">
+                <h2>For Teachers</h2>
+                <p>We support educators with tools, training, and feedback to foster positive learning environments.</p>
+                <a href="LoginPage.html" class="explore-now-btn">Explore Now</a>
+            </div>
+        </div>
+    </section>
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-header">
+                <h1>About EduTrack</h1>
+                <p>Empowering education through enhanced parent-teacher-student collaboration</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h2>Our Mission</h2>
+                    <p>To bridge the gap between parents, teachers, and students by providing a transparent, easy-to-use
+                        engagement platform that drives academic success.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h2>What We Do</h2>
+                    <p>EduTrack offers real-time updates, two-way communication, and performance tracking, ensuring
+                        parents are always connected with their child's learning journey.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-users"></i>
+                    <h2>Why EduTrack</h2>
+                    <p>Because we believe education is teamwork. By empowering parents, supporting teachers, and guiding
+                        students, we make learning smarter and more effective.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h1>Contact Us</h1>
+                <p>We're here to help Parents, Students, and Teachers succeed together</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form-container">
+                    <h2>Get In Touch</h2>
+                    <p>Have a question or feedback? Fill out the form below and we'll respond soon.</p>
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input id="name" type="text" required placeholder=" " />
+                                <label for="name">Full Name</label>
+                                <div id="nameError" class="form-error">Enter at least 2 characters</div>
+                            </div>
+                            <div class="form-group">
+                                <input id="phone" type="text" placeholder=" " />
+                                <label for="phone">Phone (optional)</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input id="email" type="email" required placeholder=" " />
+                            <label for="email">Email</label>
+                            <div id="emailError" class="form-error">Enter a valid email</div>
+                        </div>
+                        <div class="form-group">
+                            <select id="subject">
+                                <option value="" selected disabled></option>
+                                <option>General question</option>
+                                <option>Report a bug</option>
+                                <option>Partnership</option>
+                                <option>Other</option>
+                            </select>
+                            <label for="subject">Subject</label>
+                        </div>
+                        <div class="form-group full-width">
+                            <textarea id="message" maxlength="1000" required placeholder=" "></textarea>
+                            <label for="message">Message</label>
+                            <div class="form-meta">
+                                <div id="messageError" class="form-error">Enter at least 10 characters</div>
+                                <div class="char-count"><span id="charsLeft">1000</span> characters left</div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="sendBtn">Send Message</button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+                        <div class="info-item">
+                            <i class="fas fa-building"></i>
+                            <p>EduTrack Headquarters</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-road"></i>
+                            <p>Bopal Road, Ahmedabad, India</p>
+                        </div>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.024831885919!2d72.46690151496357!3d23.022505084948947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e862a6b7c1e7d%3A0x6c9f4c3c5c3c5c3c!2sBopal%20Rd%2C%20Ahmedabad%2C%20Gujarat%2C%20India!5e0!3m2!1sen!2sus!4v1629385840119!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            <div class="map-overlay">
+                                <button>View on Google Maps</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-envelope"></i> Contact Info</h3>
+                        <div class="info-item">
+                            <i class="fas fa-inbox"></i>
+                            <p>hello@edutrack.com</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <p>+91 98765 43210</p>
+                        </div>
+                        <div class="business-hours">
+                            <h4><i class="fas fa-clock"></i> Business Hours</h4>
+                            <div class="hours-item">
+                                <span>Monday - Friday</span>
+                                <span>9:30 AM - 6:30 PM</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Saturday</span>
+                                <span>10:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Sunday</span>
+                                <span>Closed</span>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- EXPLORE PAGE -->
+    <div class="explore-page" id="explorePage">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+        <div class="explore-container">
+            <!-- Back Button -->
+            <button class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-left"></i> Back to Services
+            </button>
+            <!-- Header -->
+            <div class="explore-header">
+                <h1 id="feature-title">Feature Title</h1>
+                <p id="feature-description">Detailed description of the feature will appear here.</p>
+            </div>
+            <!-- Feature Grid -->
+            <div class="feature-grid" id="feature-grid">
+                <!-- Feature cards will be dynamically inserted here -->
+            </div>
+            <!-- Benefits Section -->
+            <div class="benefits-section">
+                <h2>Key Benefits</h2>
+                <div class="benefits-grid" id="benefits-grid">
+                    <!-- Benefits will be dynamically inserted here -->
+                </div>
+            </div>
+            <!-- Call to Action -->
+            <div class="cta-section">
+                <h3>Ready to Transform Your Educational Experience?</h3>
+                <p>Join thousands of parents, teachers, and students already using EduTrack to enhance educational
+                    outcomes.</p>
+                <div class="cta-buttons">
+                    <a href="LoginPage.html" class="cta-button cta-primary" id="getStartedBtn">Get Started</a>
+                    <button class="cta-button cta-secondary" id="contactUsBtn">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- DARK MODE TOGGLE -->
+    <button class="dark-mode-toggle" id="dark-mode-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    <!-- CHATBOT -->
+    <div class="chatbot-toggle" id="chatToggle">💬</div>
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header">AI Assistant</div>
+        <div class="chatbot-messages" id="chatMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything...">
+            <button id="sendChatBtn">➤</button>
+        </div>
+    </div>
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">✅ Message sent — thank you!</div>
+    <!-- SUCCESS ANIMATION -->
+    <div class="success-animation" id="successAnimation">
+        <div class="success-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Message Sent!</h3>
+            <p>Thank you for contacting us. We'll get back to you soon.</p>
+            <button id="closeSuccess">Close</button>
+        </div>
+    </div>
+    <script>
+        // Function to handle user type selection and login
+        function handleUserLogin(userType) {
+            // Create a modal to display the login page
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(-45deg, #6366f1, #4338ca, #2563eb, #ff0080);
+                background-size: 400% 400%;
+                animation: gradientBG 15s ease infinite;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+                overflow: auto;
+            `;
+            
+            // Create the login page content
+            const loginPage = document.createElement('div');
+            loginPage.innerHTML = `
+                <ul class="circles">  
+                    <li></li><li></li><li></li><li></li><li></li>
+                    <li></li><li></li><li></li><li></li><li></li>
+                </ul>
+                <div class="brand">
+                    <h1>EduTrack</h1>
+                    <p style="color:white; font-weight: 400; margin-top:0.5rem;">Smart learning starts here 🚀</p>
+                </div>
+                <div class="login-container">
+                    <div class="main-tabs">
+                        <div class="main-tab active" data-type="login">Login</div>
+                        <div class="main-tab" data-type="signup">Sign Up</div>
+                    </div>
+                    <div class="role-selector">
+                        <div class="role ${userType === 'student' ? 'active' : ''}" data-role="student">Student</div>
+                        <div class="role ${userType === 'teacher' ? 'active' : ''}" data-role="teacher">Teacher</div>
+                        <div class="role ${userType === 'parent' ? 'active' : ''}" data-role="parent">Parent</div>
+                    </div>
+                    <form class="form active" id="loginForm">
+                        <input type="text" placeholder="Username / Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    <form class="form" id="signupForm">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <button type="submit" class="btn">Sign Up</button>
+                    </form>
+                    <div class="note">Welcome to <strong>EduPortal</strong> — select role & continue.</div>
+                </div>
+                <button id="closeLogin" style="position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer; z-index: 2001; font-size: 18px;">×</button>
+            `;
+            
+            // Add styles to the modal
+            const style = document.createElement('style');
+            style.textContent = `
+                :root {
+                    --primary: #1114cf;
+                    --primary-dark: #1114cf;
+                    --light-text: #f3f4f6;
+                }
+                * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+                .brand {
+                    position: relative;
+                    z-index: 1;
+                    text-align: center;
+                }
+                .brand h1 {
+                    font-size: clamp(2rem, 5vw, 3rem);
+                    font-weight: 700;
+                    background: linear-gradient(90deg, #ffcc00, #ff0080, #00dbde, #fc00ff);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-size: 300%;
+                    animation: textGradient 6s infinite linear;
+                }
+                @keyframes textGradient {
+                    0% { background-position: 0% 50%; }
+                    50% { background-position: 100% 50%; }
+                    100% { background-position: 0% 50%; }
+                }
+                .circles {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0; left: 0;
+                    overflow: hidden;
+                    z-index: 0;
+                }
+                .circles li {
+                    position: absolute;
+                    display: block;
+                    list-style: none;
+                    width: 20px; height: 20px;
+                    background: rgba(255,255,255,0.2);
+                    animation: animate 25s linear infinite;
+                    bottom: -150px;
+                    border-radius: 50%;
+                }
+                .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+                .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+                .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+                .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+                .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+                .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+                .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+                .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+                .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+                .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+                @keyframes animate {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+                }
+                .login-container {
+                    position: relative;
+                    z-index: 1;
+                    background: rgba(255, 255, 255, 0.1);
+                    backdrop-filter: blur(15px);
+                    border-radius: 1.5rem;
+                    padding: 2rem;
+                    width: 400px;
+                    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+                    text-align: center;
+                    color: white;
+                }
+                .main-tabs {
+                    display: flex;
+                    justify-content: space-between;
+                    background: rgba(255,255,255,0.15);
+                    border-radius: 0.8rem;
+                    margin-bottom: 1rem;
+                    overflow: hidden;
+                }
+                .main-tab {
+                    flex: 1;
+                    padding: 0.8rem;
+                    cursor: pointer;
+                    font-weight: 600;
+                    transition: 0.3s;
+                    color: white;
+                }
+                .main-tab.active { background: var(--primary); }
+                .role-selector {
+                    display: flex;
+                    overflow-x: auto;
+                    gap: 1rem;
+                    margin: 1rem 0;
+                    padding-bottom: 0.5rem;
+                }
+                .role {
+                    flex: 0 0 auto;
+                    padding: 0.6rem 1.2rem;
+                    border-radius: 0.8rem;
+                    background: rgba(255,255,255,0.2);
+                    color: white;
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: 0.3s;
+                    white-space: nowrap;
+                }
+                .role.active { background: var(--primary); }
+                .form { display: none; flex-direction: column; gap: 1rem; }
+                .form.active { display: flex; }
+                .form input {
+                    padding: 0.9rem;
+                    border: none;
+                    border-radius: 0.7rem;
+                    font-size: 0.95rem;
+                    background: rgba(255,255,255,0.15);
+                    color: white;
+                    outline: none;
+                }
+                .form input::placeholder { color: #d1d5db; }
+                .btn {
+                    background: var(--primary);
+                    color: white;
+                    padding: 0.9rem;
+                    border: none;
+                    border-radius: 0.7rem;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    font-weight: bold;
+                    transition: 0.3s;
+                }
+                .btn:hover { background: var(--primary-dark); }
+                .note { font-size: 0.9rem; margin-top: 1rem; color: var(--light-text); }
+                @keyframes gradientBG {
+                    0% { background-position: 0% 50%; }
+                    50% { background-position: 100% 50%; }
+                    100% { background-position: 0% 50%; }
+                }
+            `;
+            
+            modal.appendChild(style);
+            modal.appendChild(loginPage);
+            document.body.appendChild(modal);
+            
+            // Set up the login page functionality
+            const mainTabs = loginPage.querySelectorAll(".main-tab");
+            const forms = {
+                login: loginPage.querySelector("#loginForm"),
+                signup: loginPage.querySelector("#signupForm")
+            };
+            const roles = loginPage.querySelectorAll(".role");
+            
+            // Toggle Login/Signup
+            mainTabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    mainTabs.forEach(t => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    Object.values(forms).forEach(f => f.classList.remove("active"));
+                    forms[tab.dataset.type].classList.add("active");
+                });
+            });
+            
+            // Role selector highlight
+            roles.forEach(role => {
+                role.addEventListener("click", () => {
+                    roles.forEach(r => r.classList.remove("active"));
+                    role.classList.add("active");
+                });
+            });
+            
+            // Handle form submissions
+            forms.login.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get the selected role
+                const selectedRole = loginPage.querySelector('.role.active').getAttribute('data-role');
+                
+                // Remove modal
+                document.body.removeChild(modal);
+                
+                // Show success animation
+                const successAnimation = document.getElementById('successAnimation');
+                const successContent = successAnimation.querySelector('.success-content');
+                
+                // Update the success content based on user type
+                switch(selectedRole) {
+                    case 'student':
+                        successContent.querySelector('h3').textContent = 'Student Login Successful!';
+                        successContent.querySelector('p').textContent = 'Redirecting to student dashboard...';
+                        break;
+                    case 'parent':
+                        successContent.querySelector('h3').textContent = 'Parent Login Successful!';
+                        successContent.querySelector('p').textContent = 'Redirecting to parent dashboard...';
+                        break;
+                    case 'teacher':
+                        successContent.querySelector('h3').textContent = 'Teacher Login Successful!';
+                        successContent.querySelector('p').textContent = 'Redirecting to teacher dashboard...';
+                        break;
+                }
+                
+                // Show the success animation
+                successAnimation.style.display = 'flex';
+                
+                // Redirect to appropriate page after a delay
+                setTimeout(() => {
+                    switch(selectedRole) {
+                        case 'student':
+                            window.location.href = 'student.html';
+                            break;
+                        case 'parent':
+                            window.location.href = 'parent.html';
+                            break;
+                        case 'teacher':
+                            window.location.href = 'teacher.html';
+                            break;
+                    }
+                }, 2000);
+            });
+            
+            forms.signup.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get the selected role
+                const selectedRole = loginPage.querySelector('.role.active').getAttribute('data-role');
+                
+                // Remove modal
+                document.body.removeChild(modal);
+                
+                // Show success animation
+                const successAnimation = document.getElementById('successAnimation');
+                const successContent = successAnimation.querySelector('.success-content');
+                
+                // Update the success content based on user type
+                switch(selectedRole) {
+                    case 'student':
+                        successContent.querySelector('h3').textContent = 'Student Account Created!';
+                        successContent.querySelector('p').textContent = 'Redirecting to student dashboard...';
+                        break;
+                    case 'parent':
+                        successContent.querySelector('h3').textContent = 'Parent Account Created!';
+                        successContent.querySelector('p').textContent = 'Redirecting to parent dashboard...';
+                        break;
+                    case 'teacher':
+                        successContent.querySelector('h3').textContent = 'Teacher Account Created!';
+                        successContent.querySelector('p').textContent = 'Redirecting to teacher dashboard...';
+                        break;
+                }
+                
+                // Show the success animation
+                successAnimation.style.display = 'flex';
+                
+                // Redirect to appropriate page after a delay
+                setTimeout(() => {
+                    switch(selectedRole) {
+                        case 'student':
+                            window.location.href = 'student.html';
+                            break;
+                        case 'parent':
+                            window.location.href = 'parent.html';
+                            break;
+                        case 'teacher':
+                            window.location.href = 'teacher.html';
+                            break;
+                    }
+                }, 2000);
+            });
+            
+            // Close button functionality
+            document.getElementById('closeLogin').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+
+        // Add event listeners to the login links
+        document.querySelectorAll('a[href="LoginPage.html"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Create a modal to ask for user type
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.7);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                `;
+                
+                const modalContent = document.createElement('div');
+                modalContent.style.cssText = `
+                    background: white;
+                    padding: 30px;
+                    border-radius: 16px;
+                    text-align: center;
+                    max-width: 400px;
+                    width: 90%;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                `;
+                
+                modalContent.innerHTML = `
+                    <h3 style="margin-bottom: 20px; color: #333;">Select User Type</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="user-type-btn" data-type="student" style="padding: 12px; border: none; border-radius: 8px; background: #1a73e8; color: white; cursor: pointer; font-weight: 600;">Student</button>
+                        <button class="user-type-btn" data-type="parent" style="padding: 12px; border: none; border-radius: 8px; background: #34a853; color: white; cursor: pointer; font-weight: 600;">Parent</button>
+                        <button class="user-type-btn" data-type="teacher" style="padding: 12px; border: none; border-radius: 8px; background: #fbbc05; color: white; cursor: pointer; font-weight: 600;">Teacher</button>
+                        <button id="cancelLogin" style="padding: 10px; border: none; border-radius: 8px; background: transparent; color: #666; cursor: pointer; margin-top: 10px;">Cancel</button>
+                    </div>
+                `;
+                
+                modal.appendChild(modalContent);
+                document.body.appendChild(modal);
+                
+                // Add event listeners to the buttons
+                modal.querySelectorAll('.user-type-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const userType = this.getAttribute('data-type');
+                        document.body.removeChild(modal);
+                        handleUserLogin(userType);
+                    });
+                });
+                
+                document.getElementById('cancelLogin').addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+            });
+        });
+        
+        // Feature content data
+        const featureData = {
+            0: {
+                title: "Parent Involvement",
+                description: "Active parent participation is crucial for student success. Our platform bridges the communication gap between parents and educators.",
+                features: [
+                    {
+                        icon: "fa-users",
+                        title: "Family Engagement",
+                        description: "Tools that encourage family involvement in the learning process.",
+                        list: [
+                            "Parent-teacher conference scheduling",
+                            "Family activity suggestions",
+                            "Progress sharing capabilities",
+                            "Volunteer opportunity coordination"
+                        ]
+                    },
+                    {
+                        icon: "fa-chart-line",
+                        title: "Progress Tracking",
+                        description: "Comprehensive tools to monitor and support student development.",
+                        list: [
+                            "Real-time grade updates",
+                            "Attendance tracking",
+                            "Behavioral progress monitoring",
+                            "Skill development milestones"
+                        ]
+                    },
+                    {
+                        icon: "fa-comments",
+                        title: "Communication Hub",
+                        description: "Seamless communication channels between all stakeholders.",
+                        list: [
+                            "Direct messaging with teachers",
+                            "Group announcements",
+                            "Translation services",
+                            "Discussion forums"
+                        ]
+                    }
+                ],
+                benefits: [
+                    {
+                        icon: "fa-graduation-cap",
+                        title: "Improved Academic Performance",
+                        description: "Students with involved parents show higher grades and test scores."
+                    },
+                    {
+                        icon: "fa-heart",
+                        title: "Enhanced Emotional Well-being",
+                        description: "Better support systems lead to improved student mental health."
+                    },
+                    {
+                        icon: "fa-clock",
+                        title: "Time Efficiency",
+                        description: "Streamlined communication saves time for parents and teachers."
+                    },
+                    {
+                        icon: "fa-handshake",
+                        title: "Stronger Community",
+                        description: "Builds a supportive educational community around each student."
+                    }
+                ]
+            },
+            1: {
+                title: "Real-time Updates",
+                description: "Stay informed with instant notifications about your child's academic progress, school events, and important announcements.",
+                features: [
+                    {
+                        icon: "fa-bell",
+                        title: "Instant Notifications",
+                        description: "Real-time alerts for grades, attendance, and school events.",
+                        list: [
+                            "Grade posting notifications",
+                            "Attendance alerts",
+                            "School event reminders",
+                            "Emergency announcements"
+                        ]
+                    },
+                    {
+                        icon: "fa-calendar-alt",
+                        title: "Academic Calendar",
+                        description: "Comprehensive calendar with all important dates and events.",
+                        list: [
+                            "Assignment due dates",
+                            "Test schedules",
+                            "School holidays",
+                            "Parent-teacher meetings"
+                        ]
+                    },
+                    {
+                        icon: "fa-mobile-alt",
+                        title: "Mobile Accessibility",
+                        description: "Access updates anytime, anywhere through our mobile app.",
+                        list: [
+                            "Push notifications",
+                            "Offline access",
+                            "Cross-platform compatibility",
+                            "User-friendly interface"
+                        ]
+                    }
+                ],
+                benefits: [
+                    {
+                        icon: "fa-eye",
+                        title: "Increased Transparency",
+                        description: "Full visibility into student progress and school activities."
+                    },
+                    {
+                        icon: "fa-shield-alt",
+                        title: "Enhanced Security",
+                        description: "Secure platform ensuring data privacy and protection."
+                    },
+                    {
+                        icon: "fa-sync-alt",
+                        title: "Timely Interventions",
+                        description: "Quick identification of issues requiring attention."
+                    },
+                    {
+                        icon: "fa-trophy",
+                        title: "Improved Accountability",
+                        description: "Greater accountability for students, parents, and teachers."
+                    }
+                ]
+            },
+            2: {
+                title: "Two-way Communication",
+                description: "Facilitate meaningful dialogue between parents, students, and teachers through our comprehensive communication platform.",
+                features: [
+                    {
+                        icon: "fa-comments",
+                        title: "Messaging System",
+                        description: "Secure messaging between all stakeholders.",
+                        list: [
+                            "Direct messaging",
+                            "Group conversations",
+                            "Message threading",
+                            "Read receipts"
+                        ]
+                    },
+                    {
+                        icon: "fa-video",
+                        title: "Virtual Meetings",
+                        description: "Schedule and conduct virtual parent-teacher conferences.",
+                        list: [
+                            "Video conferencing",
+                            "Screen sharing",
+                            "Recording capabilities",
+                            "Calendar integration"
+                        ]
+                    },
+                    {
+                        icon: "fa-language",
+                        title: "Translation Services",
+                        description: "Break language barriers with built-in translation.",
+                        list: [
+                            "Multi-language support",
+                            "Real-time translation",
+                            "Document translation",
+                            "Accessibility features"
+                        ]
+                    }
+                ],
+                benefits: [
+                    {
+                        icon: "fa-hands-helping",
+                        title: "Stronger Relationships",
+                        description: "Build trust and understanding between all parties."
+                    },
+                    {
+                        icon: "fa-globe",
+                        title: "Cultural Inclusivity",
+                        description: "Support diverse families with language translation."
+                    },
+                    {
+                        icon: "fa-lightbulb",
+                        title: "Collaborative Problem-solving",
+                        description: "Address challenges through teamwork and communication."
+                    },
+                    {
+                        icon: "fa-users-cog",
+                        title: "Community Building",
+                        description: "Create a supportive educational community."
+                    }
+                ]
+            },
+            3: {
+                title: "Track Progress",
+                description: "Comprehensive tools to monitor academic performance, set goals, and celebrate achievements throughout the educational journey.",
+                features: [
+                    {
+                        icon: "fa-chart-bar",
+                        title: "Performance Analytics",
+                        description: "Detailed insights into academic progress and trends.",
+                        list: [
+                            "Grade trends analysis",
+                            "Subject performance comparison",
+                            "Skill assessment tracking",
+                            "Progress visualization"
+                        ]
+                    },
+                    {
+                        icon: "fa-bullseye",
+                        title: "Goal Setting",
+                        description: "Set and monitor academic and personal development goals.",
+                        list: [
+                            "SMART goal creation",
+                            "Progress tracking",
+                            "Milestone celebrations",
+                            "Achievement badges"
+                        ]
+                    },
+                    {
+                        icon: "fa-file-alt",
+                        title: "Portfolio Development",
+                        description: "Create digital portfolios showcasing student work and growth.",
+                        list: [
+                            "Work submission",
+                            "Feedback collection",
+                            "Progress documentation",
+                            "Achievement showcase"
+                        ]
+                    }
+                ],
+                benefits: [
+                    {
+                        icon: "fa-compass",
+                        title: "Clear Direction",
+                        description: "Students understand their learning path and objectives."
+                    },
+                    {
+                        icon: "fa-star",
+                        title: "Motivation Boost",
+                        description: "Visual progress tracking encourages continued effort."
+                    },
+                    {
+                        icon: "fa-user-graduate",
+                        title: "Self-awareness",
+                        description: "Students develop better understanding of their strengths."
+                    },
+                    {
+                        icon: "fa-flag-checkered",
+                        title: "Achievement Recognition",
+                        description: "Celebrate milestones and build confidence."
+                    }
+                ]
+            },
+            4: {
+                title: "Personalized Learning",
+                description: "Tailored educational experiences based on individual learning styles, interests, and academic needs.",
+                features: [
+                    {
+                        icon: "fa-user-cog",
+                        title: "Learning Profiles",
+                        description: "Customized profiles based on learning styles and preferences.",
+                        list: [
+                            "Learning style assessment",
+                            "Interest inventory",
+                            "Strength identification",
+                            "Personalized recommendations"
+                        ]
+                    },
+                    {
+                        icon: "fa-route",
+                        title: "Adaptive Learning Paths",
+                        description: "Dynamic learning journeys that adjust to student progress.",
+                        list: [
+                            "Pace adjustment",
+                            "Difficulty adaptation",
+                            "Content personalization",
+                            "Learning pathway customization"
+                        ]
+                    },
+                    {
+                        icon: "fa-brain",
+                        title: "AI-Powered Insights",
+                        description: "Advanced analytics to optimize learning experiences.",
+                        list: [
+                            "Performance prediction",
+                            "Learning gap identification",
+                            "Intervention suggestions",
+                            "Progress forecasting"
+                        ]
+                    }
+                ],
+                benefits: [
+                    {
+                        icon: "fa-rocket",
+                        title: "Accelerated Learning",
+                        description: "Students progress at their optimal pace."
+                    },
+                    {
+                        icon: "fa-puzzle-piece",
+                        title: "Engagement Increase",
+                        description: "Relevant content maintains student interest."
+                    },
+                    {
+                        icon: "fa-medal",
+                        title: "Mastery Achievement",
+                        description: "Students achieve deeper understanding of concepts."
+                    },
+                    {
+                        icon: "fa-smile",
+                        title: "Confidence Building",
+                        description: "Success in tailored learning builds self-esteem."
+                    }
+                ]
+            }
+        };
+        
+        // Navigation history tracking
+        let navHistory = ['home'];
+        let isNavigating = false;
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        // Smooth scrolling for navigation links with back navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                // Only handle smooth scroll for internal links
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (!targetSection) return;
+                    // If we're already navigating, ignore the click
+                    if (isNavigating) return;
+                    // Check if we're clicking on the current section
+                    if (navHistory[navHistory.length - 1] === targetId) {
+                        // If there's a previous section in history, go back to it
+                        if (navHistory.length > 1) {
+                            navHistory.pop(); // Remove current section
+                            const prevSectionId = navHistory[navHistory.length - 1];
+                            const prevSection = document.getElementById(prevSectionId);
+                            if (prevSection) {
+                                isNavigating = true;
+                                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                                const targetPosition = prevSectionId === 'home' ? 0 : prevSection.offsetTop - navbarHeight;
+                                window.scrollTo({
+                                    top: targetPosition,
+                                    behavior: 'smooth'
+                                });
+                                // Update active nav link
+                                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                                document.querySelector(`[data-section="${prevSectionId}"]`).classList.add('active');
+                                // Close mobile menu if open
+                                if (navLinks.classList.contains('show')) {
+                                    navLinks.classList.remove('show');
+                                }
+                                // Reset navigation flag after animation
+                                setTimeout(() => {
+                                    isNavigating = false;
+                                }, 1000);
+                            }
+                        }
+                    } else {
+                        // Navigate to the new section
+                        isNavigating = true;
+                        // Add to navigation history
+                        navHistory.push(targetId);
+                        // Remove active class from all links
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        // Add active class to clicked link
+                        this.classList.add('active');
+                        // Calculate the position to scroll to (accounting for fixed navbar)
+                        const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                        const targetPosition = targetId === 'home' ? 0 : targetSection.offsetTop - navbarHeight;
+                        // Smooth scroll to target
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu if open
+                        if (navLinks.classList.contains('show')) {
+                            navLinks.classList.remove('show');
+                        }
+                        // Reset navigation flag after animation
+                        setTimeout(() => {
+                            isNavigating = false;
+                        }, 1000);
+                    }
+                }
+            });
+        });
+        // Active nav highlight based on scroll position
+        const sections = document.querySelectorAll("section");
+        const navItems = document.querySelectorAll(".nav-link");
+        window.addEventListener("scroll", () => {
+            if (isNavigating) return; // Don't update during navigation
+            let current = "";
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+            sections.forEach(sec => {
+                const secTop = sec.offsetTop - navbarHeight - 20;
+                const secBottom = secTop + sec.offsetHeight;
+                if (pageYOffset >= secTop && pageYOffset < secBottom) {
+                    current = sec.getAttribute("id");
+                }
+            });
+            // Update navigation history based on scroll position
+            if (current && current !== navHistory[navHistory.length - 1]) {
+                // If we scrolled to a new section, update history
+                // But don't add duplicates consecutively
+                if (navHistory[navHistory.length - 1] !== current) {
+                    navHistory.push(current);
+                }
+            }
+            navItems.forEach(a => {
+                a.classList.remove("active");
+                if (a.getAttribute("href") === `#${current}`) {
+                    a.classList.add("active");
+                }
+            });
+        });
+        // Reveal sections on scroll
+        const revealSections = document.querySelectorAll("section");
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("show");
+            });
+        }, { threshold: 0.2 });
+        revealSections.forEach(sec => observer.observe(sec));
+        // 3D Carousel
+        (function () {
+            const cards = Array.from(document.querySelectorAll('#services .card'));
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dotsEl = document.getElementById('dots');
+            let current = 0;
+            const dots = cards.map((_, i) => {
+                const d = document.createElement('div');
+                d.className = "dot" + (i === 0 ? " active" : "");
+                d.onclick = () => goTo(i);
+                dotsEl.appendChild(d);
+                return d;
+            });
+            function getGap() {
+                const cardW = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--card-w')) || 320;
+                const mult = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gap-mult')) || 0.7;
+                return cardW * mult;
+            }
+            function offsetFor(index) {
+                let diff = index - current;
+                if (Math.abs(diff) > cards.length / 2) {
+                    diff += diff > 0 ? -cards.length : cards.length;
+                }
+                return diff;
+            }
+            function render() {
+                const gap = getGap();
+                cards.forEach((card, i) => {
+                    const diff = offsetFor(i), abs = Math.abs(diff);
+                    const x = diff * gap, z = -abs * 80, scale = Math.max(0.7, 1 - abs * 0.15), rot = diff * -15;
+                    card.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
+                    card.style.opacity = abs > 2 ? 0 : 1 - abs * 0.25;
+                    card.style.zIndex = 100 - abs;
+                    card.classList.toggle("card--center", abs === 0);
+                });
+                dots.forEach((d, i) => d.classList.toggle("active", i === current));
+            }
+            function goTo(i) {
+                current = (i + cards.length) % cards.length;
+                render();
+            }
+            nextBtn.onclick = () => goTo(current + 1);
+            prevBtn.onclick = () => goTo(current - 1);
+            window.addEventListener("keydown", e => {
+                if (e.key === "ArrowRight") goTo(current + 1);
+                if (e.key === "ArrowLeft") goTo(current - 1);
+            });
+            render();
+        })();
+        // Explore page functionality
+        const explorePage = document.getElementById('explorePage');
+        const backBtn = document.getElementById('backBtn');
+        const exploreBtns = document.querySelectorAll('.explore-btn');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const contactUsBtn = document.getElementById('contactUsBtn');
+        // Function to populate explore page with feature data
+        function populateExplorePage(featureIndex) {
+            const feature = featureData[featureIndex];
+            // Update header
+            document.getElementById('feature-title').textContent = feature.title;
+            document.getElementById('feature-description').textContent = feature.description;
+            // Populate feature grid
+            const featureGrid = document.getElementById('feature-grid');
+            featureGrid.innerHTML = '';
+            feature.features.forEach(item => {
+                const featureCard = document.createElement('div');
+                featureCard.className = 'feature-card';
+                let listItems = '';
+                item.list.forEach(listItem => {
+                    listItems += `<li>${listItem}</li>`;
+                });
+                featureCard.innerHTML = `
+                    <div class="feature-icon">
+                        <i class="fas ${item.icon}"></i>
+                    </div>
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                    <ul class="feature-list">
+                        ${listItems}
+                    </ul>
+                `;
+                featureGrid.appendChild(featureCard);
+            });
+            // Populate benefits grid
+            const benefitsGrid = document.getElementById('benefits-grid');
+            benefitsGrid.innerHTML = '';
+            feature.benefits.forEach(benefit => {
+                const benefitItem = document.createElement('div');
+                benefitItem.className = 'benefit-item';
+                benefitItem.innerHTML = `
+                    <div class="benefit-icon">
+                        <i class="fas ${benefit.icon}"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h4>${benefit.title}</h4>
+                        <p>${benefit.description}</p>
+                    </div>
+                `;
+                benefitsGrid.appendChild(benefitItem);
+            });
+        }
+        // Function to show explore page
+        function showExplorePage(featureIndex) {
+            populateExplorePage(featureIndex);
+            explorePage.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        // Function to hide explore page
+        function hideExplorePage() {
+            explorePage.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        // Function to scroll to contact section
+        function scrollToContact() {
+            hideExplorePage();
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                const targetPosition = contactSection.offsetTop - navbarHeight;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelector('[data-section="contact"]').classList.add('active');
+            }
+        }
+        // Add event listeners to explore buttons
+        exploreBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const featureIndex = parseInt(btn.getAttribute('data-feature'));
+                showExplorePage(featureIndex);
+            });
+        });
+        // Back button event listener
+        backBtn.addEventListener('click', hideExplorePage);
+        // Get Started button event listener - already set as a link to LoginPage.html
+        // Contact Us button event listener
+        contactUsBtn.addEventListener('click', scrollToContact);
+        // Map button functionality
+        document.querySelector('.map-overlay button').addEventListener('click', function() {
+            window.open('https://www.google.com/maps/place/Bopal+Rd,+Ahmedabad,+Gujarat,+India', '_blank');
+        });
+        // Contact Form
+        (function () {
+            const form = document.getElementById('contactForm');
+            const nameField = document.getElementById('name');
+            const emailField = document.getElementById('email');
+            const messageField = document.getElementById('message');
+            const charsLeft = document.getElementById('charsLeft');
+            const toast = document.getElementById('toast');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+            const clearBtn = document.getElementById('clearBtn');
+            const sendBtn = document.getElementById('sendBtn');
+            const successAnimation = document.getElementById('successAnimation');
+            const closeSuccess = document.getElementById('closeSuccess');
+            const maxLen = 1000;
+            function updateChars() {
+                charsLeft.textContent = maxLen - messageField.value.length;
+            }
+            messageField.addEventListener('input', updateChars);
+            updateChars();
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+            function showError(el) { el.style.display = 'block'; }
+            function hideError(el) { el.style.display = 'none'; }
+            clearBtn.addEventListener('click', () => {
+                form.reset();
+                updateChars();
+                hideError(nameError); hideError(emailError); hideError(messageError);
+            });
+            closeSuccess.addEventListener('click', () => {
+                successAnimation.style.display = 'none';
+            });
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let valid = true;
+                if (!nameField.value.trim() || nameField.value.trim().length < 2) {
+                    showError(nameError); valid = false;
+                } else hideError(nameError);
+                if (!emailField.value.trim() || !validateEmail(emailField.value.trim())) {
+                    showError(emailError); valid = false;
+                } else hideError(emailError);
+                if (!messageField.value.trim() || messageField.value.trim().length < 10) {
+                    showError(messageError); valid = false;
+                } else hideError(messageError);
+                if (!valid) return;
+                sendBtn.disabled = true;
+                sendBtn.textContent = 'Sending...';
+                setTimeout(() => {
+                    // Show success animation instead of toast
+                    successAnimation.style.display = 'flex';
+                    form.reset(); updateChars();
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = 'Send Message';
+                }, 1000);
+            });
+        })();
+        // Chatbot
+        const chatToggle = document.getElementById("chatToggle");
+        const chatbot = document.getElementById("chatbot");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatInput = document.getElementById("chatInput");
+        const sendChatBtn = document.getElementById("sendChatBtn");
+        chatToggle.onclick = () => {
+            chatbot.style.display = chatbot.style.display === "flex" ? "none" : "flex";
+        };
+        function addMessage(text, sender) {
+            const div = document.createElement("div");
+            div.className = "msg " + sender;
+            div.textContent = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        sendChatBtn.onclick = () => {
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+            addMessage(msg, "user");
+            chatInput.value = "";
+            setTimeout(() => {
+                const responses = [
+                    "I understand your question. Let me help you with that.",
+                    "That's a great question! Here's what I think...",
+                    "I'm here to assist you with any questions about EduTrack.",
+                    "Thanks for reaching out! I'll get back to you with more information."
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, "bot");
+            }, 800);
+        };
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+    </script>
+</body>
+</html>

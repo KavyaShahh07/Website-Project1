@@ -1,0 +1,4435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParentConnect — Stay Involved in Your Child's Education</title>
+    <style>
+        :root {
+            --primary: #1f2937;
+            --secondary: #111827;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --light-accent: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: -1;
+            animation: overlayPulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes overlayPulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.2; }
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, rgba(31, 41, 55, 0.95) 0%, rgba(17, 24, 39, 0.95) 100%);
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .profile {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 180px; /* Ensure minimum height */
+}
+
+.profile-img-container {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    transition: var(--transition);
+    cursor: pointer;
+    object-fit: cover;
+    object-position: center;
+    display: block; /* Ensure proper display */
+}
+
+.profile-upload {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--accent);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+    z-index: 2; /* Ensure it's above the image */
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+}
+
+.profile h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    width: 100%;
+    word-break: break-word; /* Prevent text overflow */
+    padding: 0 5px; /* Add some padding */
+}
+
+.profile p {
+    font-size: 14px;
+    opacity: 0.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    line-height: 1.4;
+    text-align: center;
+    width: 100%;
+    word-break: break-word; /* Prevent text overflow */
+    padding: 0 5px; /* Add some padding */
+}
+
+.profile::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: profileShine 4s ease-in-out infinite;
+    z-index: 0; /* Ensure it's behind the content */
+}
+
+@keyframes profileShine {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+}
+
+.profile:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+}
+
+.profile-img:hover {
+    transform: scale(1.1) rotate(5deg);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(79, 70, 229, 0.5);
+}
+
+.profile-upload:hover {
+    background: var(--accent-hover);
+    transform: scale(1.1);
+}
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffcc00, #ff0080, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300%;
+            animation: textGradient 6s infinite linear;
+        }
+        
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+        
+        .menu a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        .menu a:hover::before {
+            width: 100%;
+        }
+        
+        .menu a.active {
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.4);
+            animation: activePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes activePulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(79, 70, 229, 0.4); }
+            50% { box-shadow: 0 8px 30px rgba(79, 70, 229, 0.6); }
+        }
+        
+        .logout {
+            margin-top: auto;
+            background: linear-gradient(45deg, var(--accent), var(--accent-hover));
+            padding: 15px;
+            text-align: center;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logout::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .logout:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.4);
+        }
+        
+        .logout span {
+            width: 100%;
+            text-align: center;
+            display: block;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 300px;
+            right: 320px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            z-index: 900;
+            border-radius: 0 0 var(--radius) var(--radius);
+            transition: var(--transition);
+        }
+        
+        .navbar-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .menu-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+            display: none;
+            padding: 12px;
+            border-radius: 12px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+        
+        .menu-btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .menu-btn:hover {
+            background: rgba(31, 41, 55, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px 12px 50px;
+            border-radius: 25px;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, #1f2937, #4b5563);
+            color: white;
+            outline: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+            transition: opacity 0.3s;
+        }
+        
+        .search-container input:focus::placeholder {
+            opacity: 0.5;
+        }
+        
+        .search-container input:focus {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, #374151, #4b5563);
+            transform: scale(1.02);
+            box-shadow: 
+                0 0 0 4px rgba(79, 70, 229, 0.1),
+                0 0 20px rgba(79, 70, 229, 0.3),
+                0 0 40px rgba(79, 70, 229, 0.1);
+            animation: searchGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes searchGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 0 4px rgba(79, 70, 229, 0.1),
+                    0 0 20px rgba(79, 70, 229, 0.3),
+                    0 0 40px rgba(79, 70, 229, 0.1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 0 4px rgba(79, 70, 229, 0.2),
+                    0 0 30px rgba(79, 70, 229, 0.5),
+                    0 0 60px rgba(79, 70, 229, 0.2);
+            }
+        }
+        
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.8;
+            font-size: 16px;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .search-container:hover::before {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .search-container input:focus ~ ::before {
+            animation: searchIconPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes searchIconPulse {
+            0%, 100% { 
+                opacity: 1; 
+                transform: translateY(-50%) scale(1.1);
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: translateY(-50%) scale(1.3);
+            }
+        }
+        
+        /* Notification Bell Styles */
+        .notification-bell {
+            position: relative;
+            margin-left: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--primary);
+            transition: var(--transition);
+            z-index: 1001;
+        }
+        
+        .notification-bell:hover {
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+        
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 320px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-top: 10px;
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            max-height: 400px;
+            flex-direction: column;
+        }
+        
+        .notification-dropdown.active {
+            display: flex;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .notification-header {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+        
+        .notification-content {
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #f3f4f6;
+            transition: var(--transition);
+        }
+        
+        .notification-item:hover {
+            background: rgba(79, 70, 229, 0.05);
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .notification-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .notification-footer {
+            padding: 10px 15px;
+            text-align: center;
+            background: #f9fafb;
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .notification-footer:hover {
+            background: #f3f4f6;
+        }
+        
+        /* Scrollbar styling for notification dropdown */
+        .notification-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .notification-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .notification-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        
+        .notification-content::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        .container {
+            margin-left: 300px;
+            margin-right: 320px;
+            margin-top: 90px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            flex: 1;
+            position: relative;
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeInPage 0.5s ease-out;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--light-accent), #ec4899);
+            animation: cardShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes cardShine {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent) 70%, #e2e8f0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-weight: bold;
+            font-size: 24px;
+            color: var(--text-primary);
+            position: relative;
+            transition: var(--transition);
+            animation: progressRotate 10s linear infinite;
+        }
+        
+        @keyframes progressRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .progress::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .progress:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+        
+        .message-card {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(129, 140, 248, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(79, 70, 229, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .message-card:hover::before {
+            opacity: 1;
+        }
+        
+        .message-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .message-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .meeting-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(251, 191, 36, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--warning);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meeting-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(245, 158, 11, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .meeting-card:hover::before {
+            opacity: 1;
+        }
+        
+        .meeting-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.2);
+        }
+        
+        .meeting-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .meeting-time {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+        
+        .meeting-participants {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .meeting-participants img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            transition: var(--transition);
+        }
+        
+        .meeting-participants img:hover {
+            transform: scale(1.2);
+            z-index: 1;
+        }
+        
+        .attendance-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(52, 211, 153, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--success);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .attendance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(16, 185, 129, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .attendance-card:hover::before {
+            opacity: 1;
+        }
+        
+        .attendance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .attendance-date {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .attendance-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status-present {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        
+        .status-absent {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        .status-late {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .calendar-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .calendar-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            color: white;
+        }
+        
+        .calendar-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .calendar-nav button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .calendar-nav button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            padding: 1px;
+        }
+        
+        .calendar-day-header {
+            padding: 10px 5px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: #f9fafb;
+        }
+        
+        .calendar-day {
+            min-height: 80px;
+            padding: 5px;
+            background: white;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .calendar-day:hover {
+            background: #f3f4f6;
+        }
+        
+        .calendar-day.other-month {
+            color: #9ca3af;
+            background: #f9fafb;
+        }
+        
+        .calendar-day.today {
+            background: rgba(79, 70, 229, 0.1);
+            font-weight: 600;
+        }
+        
+        .calendar-day.has-event {
+            background: rgba(79, 70, 229, 0.05);
+        }
+        
+        .calendar-day.holiday {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .calendar-day-number {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .calendar-event {
+            font-size: 10px;
+            padding: 2px 4px;
+            border-radius: 3px;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .calendar-event.exam {
+            background: rgba(79, 70, 229, 0.2);
+            color: var(--accent);
+        }
+        
+        .calendar-event.holiday {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        .calendar-event.meeting {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+        
+        .btn:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #fbbf24);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #f87171);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .progress-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(129, 140, 248, 0.05));
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        
+        .progress-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.1);
+        }
+        
+        .progress-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            color: white;
+            font-size: 20px;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .progress-details {
+            flex: 1;
+        }
+        
+        .progress-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+        
+        .progress-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .progress-chart-container {
+            margin-top: 10px;
+        }
+        
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        
+        .chart-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .chart-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .bar-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .bar-track {
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            transition: width 1.5s ease-in-out;
+            animation: growBar 1.5s ease-in-out;
+        }
+        
+        @keyframes growBar {
+            from { width: 0; }
+        }
+        
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        
+        .teachers {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .teachers img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .teachers img:hover {
+            transform: scale(1.2) translateY(-8px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+        }
+        
+        .rewards {
+            font-size: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .rewards span {
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .rewards span:hover {
+            transform: scale(1.3) rotate(15deg);
+            filter: drop-shadow(0 5px 15px rgba(79, 70, 229, 0.4));
+        }
+        
+        .rightbar {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rightbar .user {
+            text-align: center;
+            margin-top: 90px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5));
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .rightbar .user::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, transparent 70%);
+            animation: userShine 4s ease-in-out infinite;
+        }
+        
+        @keyframes userShine {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+        
+        .rightbar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 4px solid var(--accent);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            object-fit: cover;
+            object-position: center top;
+        }
+        
+        .rightbar img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.5);
+        }
+        
+        .rightbar h2 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .rightbar .info {
+            margin-top: 25px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        .rightbar .wali {
+            margin-top: 25px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(129, 140, 248, 0.1));
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rightbar .wali::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(79, 70, 229, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .rightbar .wali:hover::before {
+            opacity: 1;
+        }
+        
+        .rightbar .wali:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.2);
+        }
+        
+        .wali img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            object-fit: cover;
+            object-position: center top;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            color: white;
+            padding: 18px 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+            z-index: 9999;
+            font-weight: 500;
+            animation: slideInRight 0.5s ease-out;
+            max-width: 320px;
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .notification.fade-out {
+            animation: slideOutRight 0.5s ease-in forwards;
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .resource-card {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(129, 140, 248, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(79, 70, 229, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .resource-card:hover::before {
+            opacity: 1;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        .resource-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .meeting-room-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 120px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .meeting-room-header {
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .meeting-room-title {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .meeting-room-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .meeting-room-body {
+            flex: 1;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meeting-room-footer {
+            background: rgba(31, 41, 55, 0.95);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .meeting-control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .meeting-control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .meeting-control-btn.active {
+            background: var(--danger);
+        }
+        
+        .meeting-control-btn.leave {
+            background: var(--danger);
+        }
+        
+        .meeting-control-btn.leave:hover {
+            background: #dc2626;
+        }
+        
+        #meet {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .meeting-info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 15px;
+            color: white;
+            min-width: 200px;
+            z-index: 10;
+        }
+        
+        .meeting-info-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .meeting-participant {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding: 5px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .meeting-participant:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .meeting-participant img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        .meeting-participant-name {
+            font-size: 14px;
+        }
+        
+        .meeting-participant-status {
+            margin-left: auto;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding-top: 10px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .report-back-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .report-back-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        
+        .report-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .report-info h4 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+        
+        .report-info p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .report-section {
+            margin-bottom: 30px;
+        }
+        
+        .report-section h4 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+        
+        .report-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .report-card {
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(79, 70, 229, 0.05);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .report-card h5 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .report-card p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .report-comments {
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(79, 70, 229, 0.05);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .report-comments h4 {
+            margin: 0 0 10px 0;
+            color: var(--text-primary);
+        }
+        
+        .report-comments p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .child-card {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(129, 140, 248, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .child-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(79, 70, 229, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .child-card:hover::before {
+            opacity: 1;
+        }
+        
+        .child-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.2);
+        }
+        
+        /* Learning Activities Styles */
+        .activity-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(52, 211, 153, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--success);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(16, 185, 129, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .activity-card:hover::before {
+            opacity: 1;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .activity-age {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            margin-left: 10px;
+        }
+        
+        .activity-subject {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(79, 70, 229, 0.2);
+            color: var(--accent);
+            margin-left: 5px;
+        }
+        
+        .activity-description {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .activity-duration {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .activity-materials {
+            margin-bottom: 10px;
+        }
+        
+        .activity-materials h4 {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .activity-materials ul {
+            padding-left: 20px;
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .activity-materials li {
+            margin-bottom: 3px;
+        }
+        
+        /* Goals & Rewards Styles */
+        .goal-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(251, 191, 36, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--warning);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(245, 158, 11, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .goal-card:hover::before {
+            opacity: 1;
+        }
+        
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.2);
+        }
+        
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .goal-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .goal-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .goal-status.active {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .goal-status.completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        
+        .goal-description {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .goal-progress {
+            margin-bottom: 10px;
+        }
+        
+        .goal-progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .goal-progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--warning), #fbbf24);
+            transition: width 1s ease-in-out;
+        }
+        
+        .goal-progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .goal-reward {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .goal-reward-icon {
+            font-size: 24px;
+        }
+        
+        .goal-reward-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .goal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Tips & Advice Styles */
+        .tip-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(167, 139, 250, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #8b5cf6;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(139, 92, 246, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tip-card:hover::before {
+            opacity: 1;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.2);
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tip-category {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(139, 92, 246, 0.2);
+            color: #8b5cf6;
+            margin-left: 10px;
+        }
+        
+        .tip-content {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .tip-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .tip-author img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+        
+        .tip-author-info {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .tip-author-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Community Styles */
+        .community-post {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(244, 114, 182, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ec4899;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .community-post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(236, 72, 153, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .community-post:hover::before {
+            opacity: 1;
+        }
+        
+        .community-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.2);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .post-author img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        .post-author-info {
+            flex: 1;
+        }
+        
+        .post-author-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .post-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .post-content {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .post-action:hover {
+            color: var(--accent);
+        }
+        
+        .post-action.liked {
+            color: var(--danger);
+        }
+        
+        .new-post-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .new-post-form h3 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .new-post-form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .new-post-form .form-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .rightbar {
+                display: none;
+            }
+            .navbar {
+                right: 20px;
+            }
+            .container {
+                margin-right: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .navbar {
+                left: 20px;
+                right: 20px;
+            }
+            .navbar .menu-btn {
+                display: block;
+            }
+            .container {
+                margin-left: 20px;
+                margin-right: 20px;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .search-container {
+                max-width: none;
+            }
+            .calendar-grid {
+                font-size: 12px;
+            }
+            .calendar-day {
+                min-height: 60px;
+            }
+            
+            .meeting-room-container {
+                height: calc(100vh - 80px);
+            }
+            
+            .meeting-room-title {
+                font-size: 18px;
+            }
+            
+            .meeting-control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .meeting-info-panel {
+                top: 10px;
+                right: 10px;
+                min-width: 150px;
+                padding: 10px;
+            }
+            
+            .report-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .modal-footer .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <h1>EduTrack</h1>
+        </div>
+        <div class="profile">
+            <div class="profile-img-container">
+                <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Profile" class="profile-img" id="profileImg">
+                <div class="profile-upload" onclick="changeProfilePicture()">📷</div>
+            </div>
+            <h3>Sophie Smith</h3>
+            <p>Parent</p>
+        </div>
+        <div class="menu">
+            <a href="#" class="active menu-item" data-page="dashboard">📊 Dashboard</a>
+            <a href="#" class="menu-item" data-page="child-progress">📈 Child's Progress</a>
+            <a href="#" class="menu-item" data-page="learning-activities">🎯 Learning Activities</a>
+            <a href="#" class="menu-item" data-page="goals-rewards">🏆 Goals & Rewards</a>
+            <a href="#" class="menu-item" data-page="tips-advice">💡 Tips & Advice</a>
+            <a href="#" class="menu-item" data-page="community">👥 Community</a>
+            <a href="#" class="menu-item" data-page="messages">💬 Messages</a>
+            <a href="#" class="menu-item" data-page="meetings">📅 Meetings</a>
+            <a href="#" class="menu-item" data-page="meeting-room">🎥 Meeting Room</a>
+            <a href="#" class="menu-item" data-page="attendance">📋 Attendance</a>
+            <a href="#" class="menu-item" data-page="calendar">📅 Calendar</a>
+            <a href="#" class="menu-item" data-page="resources">📚 Resources</a>
+            <a href="#" class="menu-item" data-page="reports">📊 Reports</a>
+            <a href="#" class="menu-item" data-page="settings">⚙️ Settings</a>
+        </div>
+        <div class="logout" onclick="handleLogout()">
+            <span id="logoutText">Log Out</span>
+        </div>
+    </div>
+    
+    <!-- Navbar -->
+    <div class="navbar">
+        <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+        <div class="navbar-center">
+            <div class="search-container">
+                <input type="text" placeholder="Search messages, meetings, resources..." id="searchInput">
+            </div>
+        </div>
+        <div class="notification-bell" onclick="toggleNotificationDropdown()">
+            🔔
+            <span class="notification-count" id="notificationCount">3</span>
+            <div class="notification-dropdown" id="notificationDropdown">
+                <div class="notification-header">Notifications</div>
+                <div class="notification-content" id="notificationContent">
+                    <!-- Notification items will be dynamically added here -->
+                </div>
+                <div class="notification-footer" onclick="viewAllNotifications()">View All Notifications</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container" id="mainContainer">
+        <!-- Dashboard Section -->
+        <div class="page-section active" id="dashboard-page">
+            <div class="card">
+                <h3>📊 Academic Overview</h3>
+                <div class="progress" data-progress="85">92%</div>
+                <p style="text-align: center; color: var(--text-secondary); margin-top: 10px;">
+                    Your child's overall performance
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>👥 Your Children</h3>
+                <div class="child-card" onclick="viewChildDetails('tom')">
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4GUD9EcyO2CVpihobWgELpJeYmiA0FlPgIQ&s" alt="Child" style="width: 60px; height: 60px; border-radius: 50%; margin-right: 15px;">
+                        <div>
+                            <h4 style="margin: 0; color: var(--text-primary);">Tom Smith</h4>
+                            <p style="margin: 5px 0 0 0; color: var(--text-secondary); font-size: 14px;">Grade 10 • Class A</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <span style="color: var(--text-secondary); font-size: 14px;">Overall Grade:</span>
+                        <span style="color: var(--text-primary); font-weight: 600;">A- (92/100)</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                        <span style="color: var(--text-secondary); font-size: 14px;">Attendance:</span>
+                        <span style="color: var(--text-primary); font-weight: 600;">95%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>💬 Recent Messages</h3>
+                <div class="message-card" onclick="openChat('teacher')">
+                    <div class="message-header">
+                        <span class="message-sender">Ms. Sarah Johnson</span>
+                        <span class="message-time">2 hours ago</span>
+                    </div>
+                    <p>Tom has shown excellent progress in mathematics this week. He's mastering algebra concepts quickly!</p>
+                </div>
+                <div class="message-card" onclick="openChat('school')">
+                    <div class="message-header">
+                        <span class="message-sender">School Administration</span>
+                        <span class="message-time">Yesterday</span>
+                    </div>
+                    <p>Reminder: Parent-Teacher conferences are scheduled for next Friday. Please confirm your attendance.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📅 Upcoming Meetings</h3>
+                <div class="meeting-card">
+                    <div class="meeting-title">Parent-Teacher Conference</div>
+                    <div class="meeting-time">📅 Friday, Oct 15, 2021 at 3:00 PM</div>
+                    <div class="meeting-participants">
+                        <img src="https://i.pravatar.cc/30?img=12" alt="Teacher">
+                        <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4GUD9EcyO2CVpihobWgELpJeYmiA0FlPgIQ&s" alt="Student">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-primary btn-small" onclick="joinMeeting('parent-teacher-conference')">Join</button>
+                        <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="rescheduleMeeting('parent-teacher-conference')">Reschedule</button>
+                    </div>
+                </div>
+                <div class="meeting-card">
+                    <div class="meeting-title">School Board Meeting</div>
+                    <div class="meeting-time">📅 Monday, Oct 18, 2021 at 4:00 PM</div>
+                    <div class="meeting-participants">
+                        <img src="https://i.pravatar.cc/30?img=15" alt="Principal">
+                        <img src="https://i.pravatar.cc/30?img=16" alt="Board Member">
+                        <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-primary btn-small" onclick="joinMeeting('board-meeting')">Join</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Learning Activities Section -->
+        <div class="page-section" id="learning-activities-page">
+            <div class="card" style="grid-column: span 2;">
+                <h3>🎯 Learning Activities</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Fun and educational activities to support your child's learning at home</p>
+                
+                <div class="activity-card">
+                    <div class="activity-title">
+                        <span>Math Scavenger Hunt</span>
+                        <span class="activity-age">Ages 8-12</span>
+                        <span class="activity-subject">Math</span>
+                    </div>
+                    <p class="activity-description">Turn your home into a math adventure! Create a list of items for your child to find and measure, calculate, or estimate.</p>
+                    <div class="activity-duration">
+                        <span>⏱️</span>
+                        <span>Duration: 45-60 minutes</span>
+                    </div>
+                    <div class="activity-materials">
+                        <h4>Materials Needed:</h4>
+                        <ul>
+                            <li>Paper and pencil</li>
+                            <li>Measuring tape or ruler</li>
+                            <li>Household items to measure</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-primary btn-small" onclick="viewActivityDetails('math-scavenger')">View Details</button>
+                        <button class="btn btn-success btn-small" style="margin-left: 10px;" onclick="markActivityComplete('math-scavenger')">Mark Complete</button>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-title">
+                        <span>Science Experiment: Volcano</span>
+                        <span class="activity-age">Ages 6-10</span>
+                        <span class="activity-subject">Science</span>
+                    </div>
+                    <p class="activity-description">Create a volcano eruption at home using simple household materials. A fun way to learn about chemical reactions!</p>
+                    <div class="activity-duration">
+                        <span>⏱️</span>
+                        <span>Duration: 30-45 minutes</span>
+                    </div>
+                    <div class="activity-materials">
+                        <h4>Materials Needed:</h4>
+                        <ul>
+                            <li>Baking soda</li>
+                            <li>Vinegar</li>
+                            <li>Dish soap</li>
+                            <li>Food coloring</li>
+                            <li>Clay or playdough for volcano shape</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-primary btn-small" onclick="viewActivityDetails('volcano-experiment')">View Details</button>
+                        <button class="btn btn-success btn-small" style="margin-left: 10px;" onclick="markActivityComplete('volcano-experiment')">Mark Complete</button>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="activity-title">
+                        <span>Reading Comprehension Game</span>
+                        <span class="activity-age">Ages 7-12</span>
+                        <span class="activity-subject">English</span>
+                    </div>
+                    <p class="activity-description">Improve reading comprehension with this interactive game. After reading a story together, ask questions about characters, plot, and setting.</p>
+                    <div class="activity-duration">
+                        <span>⏱️</span>
+                        <span>Duration: 20-30 minutes</span>
+                    </div>
+                    <div class="activity-materials">
+                        <h4>Materials Needed:</h4>
+                        <ul>
+                            <li>Age-appropriate book</li>
+                            <li>Question cards (optional)</li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-primary btn-small" onclick="viewActivityDetails('reading-game')">View Details</button>
+                        <button class="btn btn-success btn-small" style="margin-left: 10px;" onclick="markActivityComplete('reading-game')">Mark Complete</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Activity Progress</h3>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Select Child:</label>
+                    <select style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" onchange="loadActivityProgress(this.value)">
+                        <option value="tom">Tom Smith - Grade 10</option>
+                    </select>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-icon">📚</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Math Activities</div>
+                        <div class="progress-subtitle">Completed: 5/8 • 63%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-icon">🔬</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Science Activities</div>
+                        <div class="progress-subtitle">Completed: 3/6 • 50%</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-icon">📖</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Reading Activities</div>
+                        <div class="progress-subtitle">Completed: 7/10 • 70%</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="viewFullActivityProgress()">View Full Report</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Goals & Rewards Section -->
+        <div class="page-section" id="goals-rewards-page">
+            <div class="card" style="grid-column: span 2;">
+                <h3>🏆 Goals & Rewards</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Set learning goals for your child and track their progress with a reward system</p>
+                
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Select Child:</label>
+                        <select style="padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" onchange="loadChildGoals(this.value)">
+                            <option value="tom">Tom Smith - Grade 10</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="createNewGoal()">Create New Goal</button>
+                    </div>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-title">
+                            <span>📖</span>
+                            <span>Read 5 Books This Month</span>
+                        </div>
+                        <span class="goal-status active">Active</span>
+                    </div>
+                    <p class="goal-description">Encourage reading habits by setting a goal to read 5 books this month. Each book should be at least 100 pages.</p>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: 60%;"></div>
+                        </div>
+                        <div class="goal-progress-text">
+                            <span>Progress: 3/5 books</span>
+                            <span>60%</span>
+                        </div>
+                    </div>
+                    <div class="goal-reward">
+                        <span class="goal-reward-icon">🎁</span>
+                        <span class="goal-reward-text">Reward: Movie night of their choice</span>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="btn btn-primary btn-small" onclick="updateGoalProgress('read-books')">Update Progress</button>
+                        <button class="btn btn-secondary btn-small" onclick="editGoal('read-books')">Edit Goal</button>
+                    </div>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-title">
+                            <span>🧮</span>
+                            <span>Master Multiplication Tables</span>
+                        </div>
+                        <span class="goal-status active">Active</span>
+                    </div>
+                    <p class="goal-description">Practice multiplication tables until they can answer any problem from 1-12 within 3 seconds.</p>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: 30%;"></div>
+                        </div>
+                        <div class="goal-progress-text">
+                            <span>Progress: 4/12 tables mastered</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+                    <div class="goal-reward">
+                        <span class="goal-reward-icon">🎮</span>
+                        <span class="goal-reward-text">Reward: 1 hour of video games</span>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="btn btn-primary btn-small" onclick="updateGoalProgress('multiplication')">Update Progress</button>
+                        <button class="btn btn-secondary btn-small" onclick="editGoal('multiplication')">Edit Goal</button>
+                    </div>
+                </div>
+                
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <div class="goal-title">
+                            <span>🎨</span>
+                            <span>Complete Art Project</span>
+                        </div>
+                        <span class="goal-status completed">Completed</span>
+                    </div>
+                    <p class="goal-description">Create an original art project using any medium. Must include at least 3 different techniques.</p>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar">
+                            <div class="goal-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="goal-progress-text">
+                            <span>Progress: Completed on Oct 5, 2021</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                    <div class="goal-reward">
+                        <span class="goal-reward-icon">🖼️</span>
+                        <span class="goal-reward-text">Reward: Art supplies of their choice</span>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="btn btn-success btn-small" onclick="viewGoalDetails('art-project')">View Details</button>
+                        <button class="btn btn-secondary btn-small" onclick="createSimilarGoal('art-project')">Create Similar Goal</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🏅 Reward Ideas</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Browse reward ideas to motivate your child</p>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                    <div style="text-align: center; cursor: pointer;" onclick="selectReward('extra-screen-time')">
+                        <div style="font-size: 40px; margin-bottom: 10px;">📱</div>
+                        <div style="font-size: 14px; color: var(--text-primary);">Extra Screen Time</div>
+                    </div>
+                    <div style="text-align: center; cursor: pointer;" onclick="selectReward('special-dessert')">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🍰</div>
+                        <div style="font-size: 14px; color: var(--text-primary);">Special Dessert</div>
+                    </div>
+                    <div style="text-align: center; cursor: pointer;" onclick="selectReward('friend-over')">
+                        <div style="font-size: 40px; margin-bottom: 10px;">👫</div>
+                        <div style="font-size: 14px; color: var(--text-primary);">Friend Over</div>
+                    </div>
+                    <div style="text-align: center; cursor: pointer;" onclick="selectReward('stay-up-late')">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🌙</div>
+                        <div style="font-size: 14px; color: var(--text-primary);">Stay Up Late</div>
+                    </div>
+                    <div style="text-align: center; cursor: pointer;" onclick="selectReward('choose-family-activity')">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🎯</div>
+                        <div style="font-size: 14px; color: var(--text-primary);">Choose Family Activity</div>
+                    </div>
+                    <div style="text-align: center; cursor: pointer;" onclick="selectReward('new-book')">
+                        <div style="font-size: 40px; margin-bottom: 10px;">📚</div>
+                        <div style="font-size: 14px; color: var(--text-primary);">New Book</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="viewAllRewards()">View All Rewards</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tips & Advice Section -->
+        <div class="page-section" id="tips-advice-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>💡 Tips & Advice</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Expert advice and resources to support your child's education</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="tip-card">
+                        <div class="tip-title">
+                            <span>📚</span>
+                            <span>Creating a Study Routine</span>
+                            <span class="tip-category">Study Habits</span>
+                        </div>
+                        <p class="tip-content">Establishing a consistent study routine helps children develop discipline and improves academic performance. Set specific times for homework and studying, and create a quiet, distraction-free environment.</p>
+                        <div class="tip-author">
+                            <img src="https://i.pravatar.cc/30?img=25" alt="Author">
+                            <div class="tip-author-info">
+                                <div class="tip-author-name">Dr. Emily Johnson</div>
+                                <div>Education Specialist</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-primary btn-small" onclick="viewTipDetails('study-routine')">Read More</button>
+                            <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="saveTip('study-routine')">Save</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title">
+                            <span>🧠</span>
+                            <span>Supporting Math Learning at Home</span>
+                            <span class="tip-category">Mathematics</span>
+                        </div>
+                        <p class="tip-content">Math is everywhere in daily life. Involve your child in cooking (measuring ingredients), shopping (calculating costs), and planning trips (estimating time and distance) to make math practical and fun.</p>
+                        <div class="tip-author">
+                            <img src="https://i.pravatar.cc/30?img=26" alt="Author">
+                            <div class="tip-author-info">
+                                <div class="tip-author-name">Michael Chen</div>
+                                <div>Math Teacher</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-primary btn-small" onclick="viewTipDetails('math-learning')">Read More</button>
+                            <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="saveTip('math-learning')">Save</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title">
+                            <span>📖</span>
+                            <span>Fostering a Love for Reading</span>
+                            <span class="tip-category">Literacy</span>
+                        </div>
+                        <p class="tip-content">Read together daily and let your child see you reading for pleasure. Visit the library regularly and help them find books on topics they're passionate about. Discuss stories to improve comprehension.</p>
+                        <div class="tip-author">
+                            <img src="https://i.pravatar.cc/30?img=27" alt="Author">
+                            <div class="tip-author-info">
+                                <div class="tip-author-name">Sarah Williams</div>
+                                <div>Librarian</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-primary btn-small" onclick="viewTipDetails('reading-love')">Read More</button>
+                            <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="saveTip('reading-love')">Save</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title">
+                            <span>🔬</span>
+                            <span>Science Experiments at Home</span>
+                            <span class="tip-category">Science</span>
+                        </div>
+                        <p class="tip-content">Simple science experiments using household items can spark curiosity and teach scientific concepts. Try making a volcano with baking soda and vinegar, or growing crystals with salt and water.</p>
+                        <div class="tip-author">
+                            <img src="https://i.pravatar.cc/30?img=28" alt="Author">
+                            <div class="tip-author-info">
+                                <div class="tip-author-name">Dr. Robert Kim</div>
+                                <div>Science Educator</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-primary btn-small" onclick="viewTipDetails('science-experiments')">Read More</button>
+                            <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="saveTip('science-experiments')">Save</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title">
+                            <span>🎨</span>
+                            <span>Encouraging Creativity</span>
+                            <span class="tip-category">Arts</span>
+                        </div>
+                        <p class="tip-content">Provide a variety of art materials and encourage open-ended creative expression. Focus on the process rather than the product, and display their artwork to show you value their creativity.</p>
+                        <div class="tip-author">
+                            <img src="https://i.pravatar.cc/30?img=29" alt="Author">
+                            <div class="tip-author-info">
+                                <div class="tip-author-name">Lisa Martinez</div>
+                                <div>Art Teacher</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-primary btn-small" onclick="viewTipDetails('creativity')">Read More</button>
+                            <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="saveTip('creativity')">Save</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-title">
+                            <span>💬</span>
+                            <span>Effective Communication with Teachers</span>
+                            <span class="tip-category">Parent-Teacher</span>
+                        </div>
+                        <p class="tip-content">Build a positive relationship with your child's teachers through regular, respectful communication. Ask specific questions about your child's progress and share insights about their learning at home.</p>
+                        <div class="tip-author">
+                            <img src="https://i.pravatar.cc/30?img=30" alt="Author">
+                            <div class="tip-author-info">
+                                <div class="tip-author-name">Jennifer Adams</div>
+                                <div>School Principal</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn btn-primary btn-small" onclick="viewTipDetails('teacher-communication')">Read More</button>
+                            <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="saveTip('teacher-communication')">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Community Section -->
+        <div class="page-section" id="community-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>👥 Parent Community</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Connect with other parents, share experiences, and get advice</p>
+                
+                <div class="new-post-form">
+                    <h3>Share Your Thoughts</h3>
+                    <textarea placeholder="What's on your mind? Share your experiences, ask questions, or offer advice to other parents..."></textarea>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="createPost()">Post</button>
+                    </div>
+                </div>
+                
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://i.pravatar.cc/40?img=31" alt="Author">
+                            <div class="post-author-info">
+                                <div class="post-author-name">Maria Rodriguez</div>
+                                <div class="post-time">2 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        Does anyone have tips for helping a 10th grader who's struggling with algebra? We've tried extra practice sessions, but my son is still having trouble with the concepts. Any advice would be appreciated!
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost('post1')">
+                            <span>👍</span>
+                            <span>12</span>
+                        </div>
+                        <div class="post-action" onclick="commentOnPost('post1')">
+                            <span>💬</span>
+                            <span>5</span>
+                        </div>
+                        <div class="post-action" onclick="sharePost('post1')">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://i.pravatar.cc/40?img=32" alt="Author">
+                            <div class="post-author-info">
+                                <div class="post-author-name">David Thompson</div>
+                                <div class="post-time">Yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        Just wanted to share a success story! My daughter was struggling with reading comprehension, but we started reading together for 20 minutes every night and discussing the stories. Her reading scores have improved dramatically in just two months! Consistency really makes a difference.
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action liked" onclick="likePost('post2')">
+                            <span>👍</span>
+                            <span>24</span>
+                        </div>
+                        <div class="post-action" onclick="commentOnPost('post2')">
+                            <span>💬</span>
+                            <span>8</span>
+                        </div>
+                        <div class="post-action" onclick="sharePost('post2')">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://i.pravatar.cc/40?img=33" alt="Author">
+                            <div class="post-author-info">
+                                <div class="post-author-name">Jennifer Lee</div>
+                                <div class="post-time">2 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        Looking for recommendations for educational apps that help with math skills for a 10-year-old. We've tried a few, but I'd love to hear what's worked for other families. TIA!
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost('post3')">
+                            <span>👍</span>
+                            <span>7</span>
+                        </div>
+                        <div class="post-action" onclick="commentOnPost('post3')">
+                            <span>💬</span>
+                            <span>15</span>
+                        </div>
+                        <div class="post-action" onclick="sharePost('post3')">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="community-post">
+                    <div class="post-header">
+                        <div class="post-author">
+                            <img src="https://i.pravatar.cc/40?img=34" alt="Author">
+                            <div class="post-author-info">
+                                <div class="post-author-name">Robert Johnson</div>
+                                <div class="post-time">3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        Just attended a great workshop on helping kids develop executive functioning skills. The presenter shared some excellent strategies for teaching organization and time management. Happy to share notes if anyone is interested!
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" onclick="likePost('post4')">
+                            <span>👍</span>
+                            <span>18</span>
+                        </div>
+                        <div class="post-action" onclick="commentOnPost('post4')">
+                            <span>💬</span>
+                            <span>6</span>
+                        </div>
+                        <div class="post-action" onclick="sharePost('post4')">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Child Progress Section -->
+        <div class="page-section" id="child-progress-page">
+            <div class="card" style="grid-column: span 2;">
+                <h3>📈 Academic Progress</h3>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Select Child:</label>
+                    <select style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" onchange="loadChildProgress(this.value)">
+                        <option value="tom">Tom Smith - Grade 10</option>
+                    </select>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-icon">📚</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Mathematics</div>
+                        <div class="progress-subtitle">Current Grade: A- (92/100) • Improved by 8 points</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-icon">🔬</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Science</div>
+                        <div class="progress-subtitle">Current Grade: B+ (87/100) • Steady progress</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-icon">📖</div>
+                    <div class="progress-details">
+                        <div class="progress-title">English</div>
+                        <div class="progress-subtitle">Current Grade: B+ (88/100) • Good effort</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-icon">🌍</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Social Studies</div>
+                        <div class="progress-subtitle">Current Grade: A- (91/100) • Excellent work</div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-icon">🎨</div>
+                    <div class="progress-details">
+                        <div class="progress-title">Art</div>
+                        <div class="progress-subtitle">Current Grade: B (83/100) • Creative projects</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="viewFullProgress()">View Full Report</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📊 Progress Chart</h3>
+                <div class="progress-chart-container">
+                    <div class="chart-title">Subject Performance</div>
+                    <div class="chart-bars">
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>Math</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 92%; background: linear-gradient(90deg, #4f46e5, #818cf8);">92%</div>
+                            </div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>Science</span>
+                                <span>87%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 87%; background: linear-gradient(90deg, #10b981, #34d399);">87%</div>
+                            </div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>English</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 88%; background: linear-gradient(90deg, #f59e0b, #fbbf24);">88%</div>
+                            </div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>Social</span>
+                                <span>91%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 91%; background: linear-gradient(90deg, #8b5cf6, #a78bfa);">91%</div>
+                            </div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar-label">
+                                <span>Art</span>
+                                <span>83%</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: 83%; background: linear-gradient(90deg, #ec4899, #f472b6);">83%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #4f46e5, #818cf8);"></div>
+                            <span>Mathematics</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                            <span>Science</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+                            <span>English</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #8b5cf6, #a78bfa);"></div>
+                            <span>Social Studies</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #ec4899, #f472b6);"></div>
+                            <span>Art</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; text-align: center; color: var(--text-secondary);">
+                    Track your child's academic growth over time
+                </p>
+            </div>
+        </div>
+        
+        <!-- Messages Section -->
+        <div class="page-section" id="messages-page">
+            <div class="card" style="grid-column: span 2;">
+                <h3>💬 All Messages</h3>
+                <div class="message-card" onclick="openChat('teacher')">
+                    <div class="message-header">
+                        <span class="message-sender">Ms. Sarah Johnson</span>
+                        <span class="message-time">2 hours ago</span>
+                    </div>
+                    <p>Tom has shown excellent progress in mathematics this week. He's mastering algebra concepts quickly!</p>
+                </div>
+                <div class="message-card" onclick="openChat('school')">
+                    <div class="message-header">
+                        <span class="message-sender">School Administration</span>
+                        <span class="message-time">Yesterday</span>
+                    </div>
+                    <p>Reminder: Parent-Teacher conferences are scheduled for next Friday. Please confirm your attendance.</p>
+                </div>
+                <div class="message-card" onclick="openChat('teacher-2')">
+                    <div class="message-header">
+                        <span class="message-sender">Mr. David Wilson</span>
+                        <span class="message-time">2 days ago</span>
+                    </div>
+                    <p>Tom is doing well in science class. He participated actively in our experiment today.</p>
+                </div>
+                <div class="message-card" onclick="openChat('group')">
+                    <div class="message-header">
+                        <span class="message-sender">Grade 10 Parents Group</span>
+                        <span class="message-time">3 days ago</span>
+                    </div>
+                    <p>Thank you for organizing the parent-teacher conferences. They were very helpful!</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📝 New Message</h3>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">To:</label>
+                    <select style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" onchange="handleNewMessageRecipient(this.value)">
+                        <option value="">Select recipient</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="school-admin">School Administration</option>
+                        <option value="parent-group">Parent Group</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Subject:</label>
+                    <input type="text" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" placeholder="Enter subject">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Message:</label>
+                    <textarea style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; min-height: 100px;" placeholder="Type your message..."></textarea>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="sendMessage()">Send Message</button>
+            </div>
+        </div>
+        
+        <!-- Meetings Section -->
+        <div class="page-section" id="meetings-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>📅 Meetings & Conferences</h3>
+                <div style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+                    <button class="btn btn-primary" onclick="scheduleNewMeeting()">Schedule New Meeting</button>
+                </div>
+                
+                <div class="meeting-card">
+                    <div class="meeting-title">Parent-Teacher Conference</div>
+                    <div class="meeting-time">📅 Friday, Oct 15, 2021 at 3:00 PM</div>
+                    <div class="meeting-participants">
+                        <img src="https://i.pravatar.cc/30?img=12" alt="Teacher">
+                        <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4GUD9EcyO2CVpihobWgELpJeYmiA0FlPgIQ&s" alt="Student">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-primary btn-small" onclick="joinMeeting('parent-teacher-conference')">Join</button>
+                        <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="rescheduleMeeting('parent-teacher-conference')">Reschedule</button>
+                        <button class="btn btn-danger btn-small" style="margin-left: 10px;" onclick="cancelMeeting('parent-teacher-conference')">Cancel</button>
+                    </div>
+                </div>
+                
+                <div class="meeting-card">
+                    <div class="meeting-title">School Board Meeting</div>
+                    <div class="meeting-time">📅 Monday, Oct 18, 2021 at 4:00 PM</div>
+                    <div class="meeting-participants">
+                        <img src="https://i.pravatar.cc/30?img=15" alt="Principal">
+                        <img src="https://i.pravatar.cc/30?img=16" alt="Board Member">
+                        <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-primary btn-small" onclick="joinMeeting('board-meeting')">Join</button>
+                        <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="rescheduleMeeting('board-meeting')">Reschedule</button>
+                    </div>
+                </div>
+                
+                <div class="meeting-card">
+                    <div class="meeting-title">PTA Meeting</div>
+                    <div class="meeting-time">📅 Wednesday, Oct 20, 2021 at 6:00 PM</div>
+                    <div class="meeting-participants">
+                        <img src="https://i.pravatar.cc/30?img=17" alt="PTA President">
+                        <img src="https://i.pravatar.cc/30?img=18" alt="Parent">
+                        <img src="https://i.pravatar.cc/30?img=19" alt="Parent">
+                        <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button class="btn btn-primary btn-small" onclick="joinMeeting('pta-meeting')">Join</button>
+                        <button class="btn btn-secondary btn-small" style="margin-left: 10px;" onclick="rescheduleMeeting('pta-meeting')">Reschedule</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Meeting Room Section -->
+        <div class="page-section" id="meeting-room-page">
+            <div class="meeting-room-container">
+                <div class="meeting-room-header">
+                    <div class="meeting-room-title">
+                        <span>🎥</span>
+                        <span>Meeting Room</span>
+                    </div>
+                    <div class="meeting-room-controls">
+                        <button class="btn btn-danger" onclick="leaveMeeting()">Leave Meeting</button>
+                    </div>
+                </div>
+                <div class="meeting-room-body">
+                    <div id="meet"></div>
+                    <div class="meeting-info-panel">
+                        <div class="meeting-info-title">
+                            <span>👥</span>
+                            <span>Participants</span>
+                        </div>
+                        <div class="meeting-participant">
+                            <img src="https://i.pravatar.cc/30?img=12" alt="Teacher">
+                            <span class="meeting-participant-name">Ms. Sarah</span>
+                            <span class="meeting-participant-status"></span>
+                        </div>
+                        <div class="meeting-participant">
+                            <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+                            <span class="meeting-participant-name">You</span>
+                            <span class="meeting-participant-status"></span>
+                        </div>
+                        <div class="meeting-participant">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4GUD9EcyO2CVpihobWgELpJeYmiA0FlPgIQ&s" alt="Student">
+                            <span class="meeting-participant-name">Tom</span>
+                            <span class="meeting-participant-status"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-room-footer">
+                    <button class="meeting-control-btn" id="micBtn" onclick="toggleMic()">🎤</button>
+                    <button class="meeting-control-btn" id="videoBtn" onclick="toggleVideo()">📹</button>
+                    <button class="meeting-control-btn" onclick="toggleScreenShare()">🖥️</button>
+                    <button class="meeting-control-btn" onclick="toggleChat()">💬</button>
+                    <button class="meeting-control-btn leave" onclick="leaveMeeting()">📞</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Attendance Section -->
+        <div class="page-section" id="attendance-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>📋 Attendance Tracking</h3>
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Select Child:</label>
+                        <select style="padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" onchange="loadAttendance(this.value)">
+                            <option value="tom">Tom Smith - Grade 10</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="exportAttendance()">Export Report</button>
+                    </div>
+                </div>
+                
+                <div class="attendance-card">
+                    <div class="attendance-date">October 15, 2021</div>
+                    <div class="attendance-status">
+                        <span>Attendance:</span>
+                        <span class="status-badge status-present">Present</span>
+                    </div>
+                    <p>Tom was present for all classes today. He arrived on time.</p>
+                </div>
+                
+                <div class="attendance-card">
+                    <div class="attendance-date">October 14, 2021</div>
+                    <div class="attendance-status">
+                        <span>Attendance:</span>
+                        <span class="status-badge status-present">Present</span>
+                    </div>
+                    <p>Tom was present for all classes today. He arrived on time.</p>
+                </div>
+                
+                <div class="attendance-card">
+                    <div class="attendance-date">October 13, 2021</div>
+                    <div class="attendance-status">
+                        <span>Attendance:</span>
+                        <span class="status-badge status-late">Late</span>
+                    </div>
+                    <p>Tom was late for his first class but attended all other classes.</p>
+                </div>
+                
+                <div class="attendance-card">
+                    <div class="attendance-date">October 12, 2021</div>
+                    <div class="attendance-status">
+                        <span>Attendance:</span>
+                        <span class="status-badge status-absent">Absent</span>
+                    </div>
+                    <p>Tom was absent due to illness. A doctor's note was provided.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendar Section -->
+        <div class="page-section" id="calendar-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>📅 Academic Calendar</h3>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h3 id="calendarMonth">October 2021</h3>
+                        <div class="calendar-nav">
+                            <button onclick="previousMonth()">❮</button>
+                            <button onclick="nextMonth()">❯</button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resources Section -->
+        <div class="page-section" id="resources-page">
+            <div class="card" style="grid-column: span 2;">
+                <h3>📚 Learning Resources</h3>
+                <div class="resource-card">
+                    <div class="resource-title">Algebra Fundamentals Guide</div>
+                    <p>A comprehensive guide to help your child master algebra concepts at home.</p>
+                    <div class="resource-meta">
+                        <span>Mathematics</span>
+                        <button class="btn btn-primary btn-small" onclick="downloadResource('algebra-guide')">Download</button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-title">Science Project Ideas</div>
+                    <p>Fun and educational science projects you can do with your child at home.</p>
+                    <div class="resource-meta">
+                        <span>Science</span>
+                        <button class="btn btn-primary btn-small" onclick="downloadResource('science-projects')">Download</button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-title">Reading List for Grade 10</div>
+                    <p>Recommended books to improve reading comprehension and vocabulary.</p>
+                    <div class="resource-meta">
+                        <span>English</span>
+                        <button class="btn btn-primary btn-small" onclick="downloadResource('reading-list')">Download</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📤 Study Materials</h3>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Subject:</label>
+                    <select style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>English</option>
+                        <option>Social Studies</option>
+                        <option>Art</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Grade Level:</label>
+                    <select style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <option>Grade 10</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="findResources()">Find Resources</button>
+            </div>
+        </div>
+        
+        <!-- Reports Section -->
+        <div class="page-section" id="reports-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>📊 Progress Reports</h3>
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Select Child:</label>
+                        <select style="padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <option>Tom Smith - Grade 10</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Report Type:</label>
+                        <select style="padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <option>Academic Progress</option>
+                            <option>Attendance Report</option>
+                            <option>Behavior Report</option>
+                            <option>Complete Report</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="viewFullProgress()">Generate Report</button>
+                    </div>
+                </div>
+                
+                <div style="padding: 20px; background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(129, 140, 248, 0.05)); border-radius: 12px; text-align: center;">
+                    <p style="color: var(--text-secondary); margin-bottom: 15px;">Select a child and report type to generate a detailed progress report.</p>
+                    <p style="color: var(--text-secondary);">Reports include academic performance, attendance, behavior, and teacher comments.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Section -->
+        <div class="page-section" id="settings-page">
+            <div class="card" style="grid-column: span 3;">
+                <h3>⚙️ Account Settings</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div>
+                        <h4 style="margin-bottom: 15px; color: var(--text-primary);">Profile Information</h4>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Full Name:</label>
+                            <input type="text" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" value="Sophie Smith">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Email:</label>
+                            <input type="email" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" value="sophie.smith@example.com">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Phone:</label>
+                            <input type="tel" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" value="+1 (555) 123-4567">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Relationship:</label>
+                            <input type="text" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;" value="Parent/Guardian">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveProfileSettings()">Save Changes</button>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: 15px; color: var(--text-primary);">Notification Preferences</h4>
+                        <div style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <input type="checkbox" id="emailNotifications" checked style="margin-right: 10px;">
+                            <label for="emailNotifications" style="color: var(--text-primary);">Email Notifications</label>
+                        </div>
+                        <div style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <input type="checkbox" id="pushNotifications" checked style="margin-right: 10px;">
+                            <label for="pushNotifications" style="color: var(--text-primary);">Push Notifications</label>
+                        </div>
+                        <div style="margin-bottom: 10px; display: flex; align-items: center;">
+                            <input type="checkbox" id="smsNotifications" style="margin-right: 10px;">
+                            <label for="smsNotifications" style="color: var(--text-primary);">SMS Notifications</label>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Notification Frequency:</label>
+                            <select style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <option>Immediate</option>
+                                <option>Daily Digest</option>
+                                <option>Weekly Summary</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveNotificationSettings()">Save Settings</button>
+                        
+                        <h4 style="margin: 30px 0 15px; color: var(--text-primary);">Change Password</h4>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Current Password:</label>
+                            <input type="password" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">New Password:</label>
+                            <input type="password" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: var(--text-secondary);">Confirm New Password:</label>
+                            <input type="password" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        </div>
+                        <button class="btn btn-primary" onclick="changePassword()">Change Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Sidebar -->
+    <div class="rightbar">
+        <div class="user">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4GUD9EcyO2CVpihobWgELpJeYmiA0FlPgIQ&s" alt="Child">
+            <h2>Tom Smith</h2>
+            <p style="color: var(--text-secondary);">Grade 10 Student</p>
+        </div>
+        
+        <div class="info">
+            <h3 style="margin-bottom: 15px; color: var(--text-primary);">Student Information</h3>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span style="color: var(--text-secondary);">Student ID:</span>
+                <span style="color: var(--text-primary); font-weight: 600;">STU-2021-0145</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span style="color: var(--text-secondary);">Class:</span>
+                <span style="color: var(--text-primary); font-weight: 600;">10-A</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span style="color: var(--text-secondary);">Attendance:</span>
+                <span style="color: var(--text-primary); font-weight: 600;">95%</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span style="color: var(--text-secondary);">Overall Grade:</span>
+                <span style="color: var(--text-primary); font-weight: 600;">A-</span>
+            </div>
+        </div>
+        
+        <div class="wali">
+            <img src="https://img.freepik.com/free-photo/front-view-business-woman-suit_23-2148603018.jpg" alt="Parent">
+            <div>
+                <h4 style="margin: 0; color: var(--text-primary);">Sophie Smith</h4>
+                <p style="margin: 5px 0 0 0; color: var(--text-secondary); font-size: 14px;">Parent/Guardian</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Progress Report Modal -->
+    <div id="progressReportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Full Academic Progress Report</h3>
+                <button class="modal-close" onclick="closeModal('progressReportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="report-header">
+                    <button class="report-back-btn" onclick="closeModal('progressReportModal')">
+                        ← Back
+                    </button>
+                    <div class="report-info">
+                        <h4>Tom Smith</h4>
+                        <p>Grade: 10 • ID: STU-2021-0145</p>
+                    </div>
+                </div>
+                
+                <div class="report-section">
+                    <h4>Subject Performance</h4>
+                    <div class="progress-chart-container">
+                        <div class="chart-bars">
+                            <div class="chart-bar">
+                                <div class="bar-label">
+                                    <span>Mathematics</span>
+                                    <span>92%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 92%; background: linear-gradient(90deg, #4f46e5, #818cf8);">92%</div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">
+                                    <span>Science</span>
+                                    <span>87%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 87%; background: linear-gradient(90deg, #10b981, #34d399);">87%</div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">
+                                    <span>English</span>
+                                    <span>88%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 88%; background: linear-gradient(90deg, #f59e0b, #fbbf24);">88%</div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">
+                                    <span>Social Studies</span>
+                                    <span>91%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 91%; background: linear-gradient(90deg, #8b5cf6, #a78bfa);">91%</div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">
+                                    <span>Art</span>
+                                    <span>83%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 83%; background: linear-gradient(90deg, #ec4899, #f472b6);">83%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: linear-gradient(90deg, #4f46e5, #818cf8);"></div>
+                                <span>Mathematics</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                                <span>Science</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+                                <span>English</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: linear-gradient(90deg, #8b5cf6, #a78bfa);"></div>
+                                <span>Social Studies</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: linear-gradient(90deg, #ec4899, #f472b6);"></div>
+                                <span>Art</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="report-section">
+                    <h4>Detailed Progress</h4>
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <h5>Mathematics</h5>
+                            <p>Grade: A- (92/100)</p>
+                            <p>Improved by 8 points</p>
+                        </div>
+                        <div class="report-card">
+                            <h5>Science</h5>
+                            <p>Grade: B+ (87/100)</p>
+                            <p>Steady progress</p>
+                        </div>
+                        <div class="report-card">
+                            <h5>English</h5>
+                            <p>Grade: B+ (88/100)</p>
+                            <p>Good effort</p>
+                        </div>
+                        <div class="report-card">
+                            <h5>Social Studies</h5>
+                            <p>Grade: A- (91/100)</p>
+                            <p>Excellent work</p>
+                        </div>
+                        <div class="report-card">
+                            <h5>Art</h5>
+                            <p>Grade: B (83/100)</p>
+                            <p>Creative projects</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="report-section">
+                    <div class="report-comments">
+                        <h4>Teacher Comments</h4>
+                        <p>"Tom has shown consistent improvement across all subjects. His creativity in art is exceptional, and his analytical skills in mathematics have developed significantly. Keep up the excellent work!"</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('progressReportModal')">Close</button>
+                <button class="btn btn-primary" onclick="downloadReport()">Download Report</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <script>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load initial data
+            generateCalendar();
+            
+            // Setup menu navigation
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                    
+                    // Update active menu item
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Setup search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function(e) {
+                performSearch(e.target.value);
+            });
+            
+            // Initialize notifications
+            updateNotifications();
+            
+            // Close notification dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                const notificationBell = document.querySelector('.notification-bell');
+                const dropdown = document.getElementById('notificationDropdown');
+                
+                // Check if the click is outside the notification bell and dropdown
+                if (!notificationBell.contains(event.target) && !dropdown.contains(event.target)) {
+                    dropdown.classList.remove('active');
+                }
+            });
+        });
+        
+        // Toggle sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+        
+        // Show page
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+                
+                // Initialize Jitsi when meeting room is shown
+                if (pageId === 'meeting-room') {
+                    initializeJitsiMeeting();
+                }
+            }
+        }
+        
+        // Handle logout
+        function handleLogout() {
+            const logoutText = document.getElementById('logoutText');
+            logoutText.innerHTML = '<span class="loading"></span>';
+            
+            // Simulate logout process
+            setTimeout(() => {
+                showNotification('You have been logged out successfully');
+                // In a real app, redirect to login page
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }, 1000);
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => notif.remove());
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('fade-out');
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 3000);
+        }
+        
+        // Generate calendar
+        function generateCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Get current month and year
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                calendarGrid.appendChild(day);
+            }
+            
+            // Add cells for each day of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                // Check if today
+                if (year === now.getFullYear() && month === now.getMonth() && day === now.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Add some sample events
+                if (day === 5) {
+                    dayElement.classList.add('has-event');
+                    dayElement.innerHTML = `
+                        <div class="calendar-day-number">${day}</div>
+                        <div class="calendar-event exam">Math Exam</div>
+                    `;
+                } else if (day === 15) {
+                    dayElement.classList.add('has-event');
+                    dayElement.innerHTML = `
+                        <div class="calendar-day-number">${day}</div>
+                        <div class="calendar-event meeting">Parent-Teacher</div>
+                    `;
+                } else if (day === 20) {
+                    dayElement.classList.add('holiday');
+                    dayElement.innerHTML = `
+                        <div class="calendar-day-number">${day}</div>
+                        <div class="calendar-event holiday">Holiday</div>
+                    `;
+                } else {
+                    dayElement.innerHTML = `<div class="calendar-day-number">${day}</div>`;
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+        
+        // View child details
+        function viewChildDetails(childId) {
+            showNotification(`Viewing details for ${childId}`);
+            // In a real app, navigate to child details page
+        }
+        
+        // Open chat
+        function openChat(type) {
+            showNotification(`Opening ${type} chat`);
+            // In a real app, open chat interface
+        }
+        
+        // Join meeting
+        function joinMeeting(meetingId) {
+            // Switch to meeting room page
+            showPage('meeting-room');
+            
+            // Update active menu item
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === 'meeting-room') {
+                    item.classList.add('active');
+                }
+            });
+            
+            showNotification(`Joining meeting: ${meetingId}`);
+        }
+        
+        // Initialize Jitsi Meeting
+        let jitsiApi = null;
+        
+        function initializeJitsiMeeting() {
+            const domain = "meet.jit.si";
+            const options = {
+                roomName: "EduTrackMeetingRoom" + Math.floor(Math.random() * 10000),
+                width: "100%",
+                height: "100%",
+                parentNode: document.querySelector('#meet'),
+                configOverwrite: {
+                    prejoinPageEnabled: false,
+                    startWithAudioMuted: true,
+                    startWithVideoMuted: true,
+                    disableDeepLinking: true
+                },
+                interfaceConfigOverwrite: {
+                    TOOLBAR_BUTTONS: [
+                        'microphone', 'camera', 'closedcaptions', 'desktop', 'fullscreen',
+                        'fodeviceselection', 'hangup', 'profile', 'info', 'chat',
+                        'recording', 'livestreaming', 'etherpad', 'sharedvideo', 'settings',
+                        'raisehand', 'videoquality', 'filmstrip', 'invite', 'feedback', 'stats',
+                        'shortcuts', 'tileview', 'videobackgroundblur', 'download', 'help', 'mute-everyone', 'e2ee'
+                    ],
+                    SETTINGS_SECTIONS: ['devices', 'language', 'profile', 'moderator'],
+                    SHOW_CHROME_EXTENSION_BANNER: false,
+                },
+                onload: () => {
+                    // Meeting loaded
+                    showNotification('Meeting room loaded successfully');
+                }
+            };
+            
+            // Clean up previous instance if exists
+            if (jitsiApi) {
+                jitsiApi.dispose();
+            }
+            
+            jitsiApi = new JitsiMeetExternalAPI(domain, options);
+            
+            // Add event listeners
+            jitsiApi.addEventListener('videoConferenceJoined', () => {
+                showNotification('You have joined the meeting');
+            });
+            
+            jitsiApi.addEventListener('videoConferenceLeft', () => {
+                showNotification('You have left the meeting');
+            });
+        }
+        
+        // Leave meeting
+        function leaveMeeting() {
+            if (jitsiApi) {
+                jitsiApi.dispose();
+                jitsiApi = null;
+            }
+            
+            // Go back to meetings page
+            showPage('meetings');
+            
+            // Update active menu item
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === 'meetings') {
+                    item.classList.add('active');
+                }
+            });
+            
+            showNotification('You have left the meeting');
+        }
+        
+        // Toggle mic
+        function toggleMic() {
+            const micBtn = document.getElementById('micBtn');
+            micBtn.classList.toggle('active');
+            
+            if (jitsiApi) {
+                if (micBtn.classList.contains('active')) {
+                    jitsiApi.executeCommand('muteAudio');
+                } else {
+                    jitsiApi.executeCommand('unmuteAudio');
+                }
+            }
+        }
+        
+        // Toggle video
+        function toggleVideo() {
+            const videoBtn = document.getElementById('videoBtn');
+            videoBtn.classList.toggle('active');
+            
+            if (jitsiApi) {
+                if (videoBtn.classList.contains('active')) {
+                    jitsiApi.executeCommand('hideVideo');
+                } else {
+                    jitsiApi.executeCommand('showVideo');
+                }
+            }
+        }
+        
+        // Toggle screen share
+        function toggleScreenShare() {
+            if (jitsiApi) {
+                jitsiApi.executeCommand('toggleShareScreen');
+            }
+        }
+        
+        // Toggle chat
+        function toggleChat() {
+            if (jitsiApi) {
+                jitsiApi.executeCommand('toggleChat');
+            }
+        }
+        
+        // Reschedule meeting
+        function rescheduleMeeting(meetingId) {
+            showNotification(`Rescheduling meeting: ${meetingId}`);
+            // In a real app, open meeting rescheduling interface
+        }
+        
+        // Cancel meeting
+        function cancelMeeting(meetingId) {
+            showNotification(`Meeting cancelled: ${meetingId}`);
+            // In a real app, cancel the meeting
+        }
+        
+        // Schedule new meeting
+        function scheduleNewMeeting() {
+            showNotification('Opening meeting scheduler');
+            // In a real app, open meeting scheduling interface
+        }
+        
+        // Handle new message recipient
+        function handleNewMessageRecipient(value) {
+            showNotification(`Selected recipient: ${value}`);
+            // In a real app, update message form based on recipient type
+        }
+        
+        // Send message
+        function sendMessage() {
+            showNotification('Message has been sent');
+            // In a real app, send message and reset form
+        }
+        
+        // Load child progress
+        function loadChildProgress(childId) {
+            showNotification(`Loading progress for ${childId}`);
+            // In a real app, load progress data for the selected child
+        }
+        
+        // Load attendance
+        function loadAttendance(childId) {
+            showNotification(`Loading attendance for ${childId}`);
+            // In a real app, load attendance data for the selected child
+        }
+        
+        // Export attendance
+        function exportAttendance() {
+            showNotification('Exporting attendance report...');
+            // In a real app, export attendance to file
+        }
+        
+        // Download resource
+        function downloadResource(resourceId) {
+            showNotification(`Downloading ${resourceId}`);
+            // In a real app, initiate file download
+        }
+        
+        // Find resources
+        function findResources() {
+            showNotification('Finding resources...');
+            // In a real app, search for resources based on selected criteria
+        }
+        
+        // Generate report
+        function generateReport() {
+            showNotification('Generating report...');
+            // In a real app, generate and display the report
+        }
+        
+        // Save profile settings
+        function saveProfileSettings() {
+            showNotification('Profile settings have been saved');
+            // In a real app, save profile to database
+        }
+        
+        // Save notification settings
+        function saveNotificationSettings() {
+            showNotification('Notification settings have been saved');
+            // In a real app, save notification preferences
+        }
+        
+        // Change password
+        function changePassword() {
+            showNotification('Password has been changed');
+            // In a real app, update password in database
+        }
+        
+        // Previous month
+        function previousMonth() {
+            showNotification('Showing previous month');
+            // In a real app, update calendar to show previous month
+        }
+        
+        // Next month
+        function nextMonth() {
+            showNotification('Showing next month');
+            // In a real app, update calendar to show next month
+        }
+        
+        // Perform search
+        function performSearch(query) {
+            // Get the current active page
+            const activePage = document.querySelector('.page-section.active');
+            if (!activePage) return;
+            
+            // Get all cards in the current page
+            const cards = activePage.querySelectorAll('.card, .message-card, .meeting-card, .attendance-card, .resource-card, .activity-card, .goal-card, .tip-card, .community-post, .child-card');
+            
+            // If query is empty, show all cards
+            if (!query.trim()) {
+                cards.forEach(card => {
+                    card.style.display = '';
+                });
+                showNotification('Showing all items');
+                return;
+            }
+            
+            // Convert query to lowercase for case-insensitive search
+            const lowerQuery = query.toLowerCase();
+            
+            // Hide all cards first
+            cards.forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            // Show cards that match the query
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                if (cardText.includes(lowerQuery)) {
+                    card.style.display = '';
+                    visibleCount++;
+                }
+            });
+            
+            // Show notification with results count
+            showNotification(`Found ${visibleCount} results for "${query}"`);
+        }
+        
+        // View full progress report
+        function viewFullProgress() {
+            showNotification('Loading full progress report...');
+            
+            // Simulate loading time
+            setTimeout(() => {
+                // Show the modal
+                const modal = document.getElementById('progressReportModal');
+                modal.classList.add('active');
+                showNotification('Full progress report loaded!');
+            }, 1000);
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 300);
+            }
+        }
+        
+        // Download report
+        function downloadReport() {
+            showNotification('Preparing report for download...');
+            setTimeout(() => {
+                showNotification('Report downloaded successfully!');
+            }, 1500);
+        }
+        
+        // Change profile picture
+        function changeProfilePicture() {
+            showNotification('Opening profile picture upload...');
+            // In a real app, open file upload dialog
+        }
+        
+        // View activity details
+        function viewActivityDetails(activityId) {
+            showNotification(`Viewing details for activity: ${activityId}`);
+            // In a real app, show detailed activity information
+        }
+        
+        // Mark activity complete
+        function markActivityComplete(activityId) {
+            showNotification(`Activity marked as complete: ${activityId}`);
+            // In a real app, update activity status
+        }
+        
+        // Load activity progress
+        function loadActivityProgress(childId) {
+            showNotification(`Loading activity progress for ${childId}`);
+            // In a real app, load activity progress data
+        }
+        
+        // View full activity progress
+        function viewFullActivityProgress() {
+            showNotification('Loading full activity progress report...');
+            // In a real app, show detailed activity progress report
+        }
+        
+        // Load child goals
+        function loadChildGoals(childId) {
+            showNotification(`Loading goals for ${childId}`);
+            // In a real app, load goals data
+        }
+        
+        // Create new goal
+        function createNewGoal() {
+            showNotification('Opening goal creation form...');
+            // In a real app, show goal creation form
+        }
+        
+        // Update goal progress
+        function updateGoalProgress(goalId) {
+            showNotification(`Updating progress for goal: ${goalId}`);
+            // In a real app, show progress update form
+        }
+        
+        // Edit goal
+        function editGoal(goalId) {
+            showNotification(`Editing goal: ${goalId}`);
+            // In a real app, show goal editing form
+        }
+        
+        // View goal details
+        function viewGoalDetails(goalId) {
+            showNotification(`Viewing details for goal: ${goalId}`);
+            // In a real app, show detailed goal information
+        }
+        
+        // Create similar goal
+        function createSimilarGoal(goalId) {
+            showNotification(`Creating similar goal to: ${goalId}`);
+            // In a real app, pre-fill goal creation form with similar data
+        }
+        
+        // Select reward
+        function selectReward(rewardId) {
+            showNotification(`Selected reward: ${rewardId}`);
+            // In a real app, add reward to goal creation form
+        }
+        
+        // View all rewards
+        function viewAllRewards() {
+            showNotification('Loading all reward options...');
+            // In a real app, show all available rewards
+        }
+        
+        // View tip details
+        function viewTipDetails(tipId) {
+            showNotification(`Viewing details for tip: ${tipId}`);
+            // In a real app, show detailed tip information
+        }
+        
+        // Save tip
+        function saveTip(tipId) {
+            showNotification(`Tip saved: ${tipId}`);
+            // In a real app, save tip to user's saved tips
+        }
+        
+        // Create post
+        function createPost() {
+            showNotification('Creating new post...');
+            // In a real app, submit new post to community
+        }
+        
+        // Like post
+        function likePost(postId) {
+            const postAction = event.currentTarget;
+            postAction.classList.toggle('liked');
+            
+            const likeCount = postAction.querySelector('span:last-child');
+            const currentCount = parseInt(likeCount.textContent);
+            
+            if (postAction.classList.contains('liked')) {
+                likeCount.textContent = currentCount + 1;
+                showNotification('Post liked');
+            } else {
+                likeCount.textContent = currentCount - 1;
+                showNotification('Like removed');
+            }
+        }
+        
+        // Comment on post
+        function commentOnPost(postId) {
+            showNotification(`Opening comments for post: ${postId}`);
+            // In a real app, show comments section
+        }
+        
+        // Share post
+        function sharePost(postId) {
+            showNotification(`Sharing post: ${postId}`);
+            // In a real app, open sharing options
+        }
+        
+        // Toggle notification dropdown
+        function toggleNotificationDropdown() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('active');
+            
+            // If dropdown is opened, update notification count
+            if (dropdown.classList.contains('active')) {
+                // Reset notification count when viewing notifications
+                document.getElementById('notificationCount').textContent = '0';
+            }
+        }
+        
+        // Update notifications
+        function updateNotifications() {
+            const notificationContent = document.getElementById('notificationContent');
+            
+            // Sample notification data
+            const notifications = [
+                {
+                    title: 'New Message',
+                    text: 'Ms. Sarah Johnson sent you a message about Tom\'s algebra homework',
+                    time: '2 hours ago'
+                },
+                {
+                    title: 'Meeting Reminder',
+                    text: 'Parent-Teacher Conference starts in 30 minutes',
+                    time: 'Today, 4:00 PM'
+                },
+                {
+                    title: 'New Assignment',
+                    text: 'Science project deadline has been extended to next Friday',
+                    time: 'Yesterday'
+                }
+            ];
+            
+            // Clear existing notifications
+            notificationContent.innerHTML = '';
+            
+            // Add notifications
+            notifications.forEach(notification => {
+                const item = document.createElement('div');
+                item.className = 'notification-item';
+                item.innerHTML = `
+                    <div class="notification-title">${notification.title}</div>
+                    <div class="notification-text">${notification.text}</div>
+                    <div class="notification-time">${notification.time}</div>
+                `;
+                notificationContent.appendChild(item);
+            });
+        }
+        
+        // View all notifications
+        function viewAllNotifications() {
+            showNotification('Opening all notifications...');
+            // Navigate to messages page
+            document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+            document.querySelector('[data-page="messages"]').classList.add('active');
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('messages-page').classList.add('active');
+            // Close dropdown
+            document.getElementById('notificationDropdown').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
